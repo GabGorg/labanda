@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function owner() { return /databases/$(database)/documents/meta/owner; }
+    // admin = chi è scritto in meta/owner.
+    // isAdmin() si usa nelle scritture (vede anche le modifiche fatte nella stessa operazione),
+    // isAdminR() nelle letture.
+    function isAdmin() { return signedIn() && existsAfter(owner()) && getAfter(owner()).data.uid == me(); }
+    function isAdminR() { return signedIn() && exists(owner()) && get(owner()).data.uid == me(); }
+    function memberDoc() { return /databases/$(database)/documents/members/$(me()); }
+    function isMember() { return signedIn() && exists(memberDoc()) && get(memberDoc()).data.status == 'approved'; }
+    function okMember() { return isMember() || isAdminR(); }
+
+    // ---- meta/owner: contiene il codice segreto, nessuno può leggerlo
+    match /meta/owner {
+      allow read: if false;
+      // il primo che arriva crea la banda
+      allow create: if signedIn() && request.resource.data.uid == me() && request.resource.data.code is string && request.resource.data.code.size() >= 4;
+      // riprendersi il ruolo da un altro telefono (codice giusto) o cambiare codice (admin)
+      allow update: if signedIn() && request.resource.data.uid == me() &&
+        (request.resource.data.code == resource.data.code || resource.data.uid == me());
+      allow delete: if false;
+    }
+    // ---- meta/public: chi è l'admin (lo leggono tutti quelli che hanno aperto l'app)
+    match /meta/public {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---- profili
+    match /members/{uid} {
+      allow read: if okMember() || (signedIn() && uid == me());
+      allow create: if signedIn() && uid == me() && (request.resource.data.status == 'pending' || isAdmin());
+      allow update: if isAdmin() ||
+        (uid == me() && request.resource.data.status == resource.data.status);
+      allow delete: if isAdmin() || (signedIn() && uid == me());
+    }
+
+    // ---- presenza: ognuno scrive solo la propria
+    match /presence/{uid} {
+      allow read: if okMember();
+      allow write: if okMember() && uid == me();
+      allow delete: if isAdmin();
+    }
+
+    // ---- impostazioni dell'app: solo l'admin le cambia
+    match /config/{doc} {
+      allow read: if okMember();
+      allow write: if isAdmin();
+    }
+
+    // ---- chat
+    match /msgs/{id} {
+      allow read: if okMember();
+      allow create: if okMember() &&
+        (request.resource.data.uid == me() || (request.resource.data.bot == true && request.resource.data.by == me()));
+      // gli altri possono solo mettere/togliere reazioni
+      allow update: if okMember() && (isAdmin() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r']));
+      allow delete: if isAdmin() || (okMember() && resource.data.uid == me() && resource.data.get('bot', false) != true);
+    }
+    match /imgs/{id} {
+      allow read: if okMember();
+      allow create: if okMember() && request.resource.data.uid == me();
+      allow delete: if isAdmin() || (okMember() && resource.data.uid == me());
+    }
+
+    // ---- record personali e sfida della settimana: ognuno i propri
+    match /scores/{id} {
+      allow read: if okMember();
+      allow write: if okMember() && request.resource.data.uid == me() && id == request.resource.data.game + '_' + me();
+      allow delete: if isAdmin();
+    }
+    match /weekly/{id} {
+      allow read: if okMember();
+      allow write: if okMember() && request.resource.data.uid == me();
+      allow delete: if isAdmin();
+    }
+
+    // ---- tutto il resto: i membri leggono e scrivono, cancella chi l'ha creato o l'admin
+    match /{col}/{id} {
+      allow read: if okMember() && col in ['events', 'polls', 'pearls', 'bills', 'cards'];
+      allow create: if okMember() && col in ['events', 'polls', 'pearls', 'bills', 'cards'];
+      allow update: if okMember() && col in ['events', 'polls', 'pearls', 'bills', 'cards'];
+      allow delete: if col in ['events', 'polls', 'pearls', 'bills', 'cards'] &&
+        (isAdmin() || (okMember() && (resource.data.get('uid', '') == me() || resource.data.get('by', '') == me())));
+    }
+  }
+}

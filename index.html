@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>La Banda</title>
+<meta name="theme-color" content="#2b3dff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La Banda">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2b3dff;--pink:#ff4d9d;--lime:#d4ff3a;--ink:#14132b;
+  --bg:#fff6e6;--card:#ffffff;--text:#14132b;--muted:#6b6890;--line:#14132b;--soft:#f1ecff;
+  --bw:3px;--sh:4px 4px 0 var(--line);--shs:2px 2px 0 var(--line);
+  --r:18px;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);
+  --vvh:100vh;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#17153a;--card:#262361;--text:#f4f2ff;--muted:#a9a5d8;--line:#05041a;--soft:#312d78;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Figtree,-apple-system,system-ui,sans-serif;font-size:16px;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{min-height:100vh;-webkit-user-select:none;user-select:none}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+h1,h2,h3,.tt{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;letter-spacing:.3px;margin:0}
+h1{font-size:30px;line-height:1.05}h2{font-size:22px}h3{font-size:17px}
+a{color:var(--blue)}
+@media (prefers-color-scheme: dark){a{color:var(--lime)}}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center}.bold{font-weight:800}
+.row{display:flex;align-items:center}.row>*+*{margin-left:8px}.grow{flex:1;min-width:0}
+.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.stack>*+*{margin-top:12px}
+.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.card.blue{background:var(--blue);color:#fff}.card.pink{background:var(--pink);color:#fff}.card.lime{background:var(--lime);color:var(--ink)}
+.btn{display:inline-block;border:var(--bw) solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shs);padding:10px 16px;font-weight:800;cursor:pointer;text-align:center;transition:transform .08s,box-shadow .08s;color:var(--text)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.btn.blue{background:var(--blue);color:#fff}.btn.pink{background:var(--pink);color:#fff}.btn.lime{background:var(--lime);color:var(--ink)}.btn.ink{background:var(--ink);color:#fff}
+.btn.big{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:19px;padding:14px 20px;width:100%}
+.btn.sm{padding:6px 10px;font-size:14px;border-width:2px;border-radius:11px}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--card);font-weight:700;font-size:14px;margin:0 6px 6px 0;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--lime);color:var(--ink)}
+.field{display:block;width:100%;border:var(--bw) solid var(--line);border-radius:14px;padding:11px 13px;background:var(--card);outline:none;font-size:16px}
+.field:focus{box-shadow:var(--shs)}
+textarea.field{resize:none;min-height:80px}
+label.lb{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+.pill{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2bd66b;border:2px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--pink) center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px;overflow:hidden}
+.av.lg{width:86px;height:86px;font-size:34px;border-width:3px}
+.av.sm{width:26px;height:26px;font-size:12px}
+.list>.item{display:flex;align-items:center;padding:10px 0;border-bottom:2px dashed var(--soft)}
+.list>.item:last-child{border-bottom:0}
+.list>.item>*+*{margin-left:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;grid-gap:10px}
+
+/* ---------- schermate ---------- */
+#app{min-height:100vh}
+.view{display:none;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 110px)}
+.view.on{display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-family:'Bowlby One',sans-serif;font-size:28px;color:var(--blue);-webkit-text-stroke:1.5px var(--line);text-shadow:3px 3px 0 var(--line);line-height:1}
+@media (prefers-color-scheme: dark){.logo{color:var(--lime)}}
+
+/* barra in basso */
+#nav{position:fixed;left:12px;right:12px;bottom:calc(var(--sab) + 10px);z-index:50;display:flex;background:var(--card);border:var(--bw) solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:6px}
+#nav button{flex:1;border:0;background:none;padding:6px 0 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;position:relative;cursor:pointer;color:var(--text)}
+#nav button .ic{font-size:22px;line-height:1.1}
+#nav button.on{background:var(--blue);color:#fff}
+#nav .badge{position:absolute;top:3px;right:calc(50% - 20px);width:12px;height:12px;background:var(--pink);border:2px solid var(--line);border-radius:50%}
+body.kb #nav,body.inchat #nav{display:none}
+
+/* fogli e pagine sovrapposte */
+.sheet-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,19,43,.55);z-index:200;display:flex;align-items:flex-end;animation:fade .15s}
+.sheet{width:100%;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-top:var(--bw) solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(var(--sab) + 18px);animation:up .2s ease-out}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--muted);margin:-6px auto 12px;opacity:.5}
+.page{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;animation:slide .2s ease-out;padding:calc(var(--sat) + 10px) 16px calc(var(--sab) + 30px)}
+.page-head{display:flex;align-items:center;margin-bottom:14px;position:-webkit-sticky;position:sticky;top:calc(-10px - var(--sat));background:var(--bg);padding:8px 0;z-index:2}
+.page-head h2{flex:1;margin-left:10px;line-height:1.1}
+.back{width:42px;height:42px;border:var(--bw) solid var(--line);border-radius:14px;background:var(--lime);box-shadow:var(--shs);font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes slide{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+#toast{position:fixed;left:50%;top:calc(var(--sat) + 14px);transform:translateX(-50%);z-index:500;background:var(--ink);color:#fff;border:3px solid var(--lime);border-radius:16px;padding:10px 16px;font-weight:800;max-width:90%;text-align:center;box-shadow:4px 4px 0 var(--pink);transition:opacity .25s;opacity:0;pointer-events:none}
+#toast.on{opacity:1}
+
+/* ---------- onboarding ---------- */
+.splash{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--sat) + 24px) 22px calc(var(--sab) + 24px);background:var(--blue);color:#fff}
+.splash .logo{font-size:46px;color:var(--lime);text-align:center;margin-bottom:10px}
+.splash .card{color:var(--text)}
+.step{display:flex;align-items:flex-start;margin:12px 0}
+.step b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--ink);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;margin-right:10px;font-family:'Bowlby One'}
+.colors{display:flex;flex-wrap:wrap}
+.colors span{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);margin:0 8px 8px 0;cursor:pointer}
+.colors span.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--line)}
+
+/* ---------- home ---------- */
+.stage{position:relative;height:190px;background:var(--lime);border:var(--bw) solid var(--line);border-radius:24px;box-shadow:var(--sh);overflow:hidden;margin-bottom:16px}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--pink);border-top:var(--bw) solid var(--line)}
+.stage .blobs{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:flex-start;align-items:flex-end;padding:0 6px;overflow-x:auto}
+.blob{display:flex;flex-direction:column;align-items:center;margin:0 3px;flex:none;cursor:pointer}
+.blob:first-child{margin-left:auto}.blob:last-child{margin-right:auto}
+.blob svg{display:block;overflow:visible}
+.blob .nm{font-weight:800;font-size:11px;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:8px;padding:0 5px;margin-top:-4px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}
+.blob.online svg{animation:hop .9s infinite ease-in-out}
+.blob:nth-child(2n).online svg{animation-delay:.25s}.blob:nth-child(3n).online svg{animation-delay:.5s}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-20px) scale(.96,1.05)}55%{transform:translateY(0) scale(1.08,.9)}70%{transform:scale(1,1)}}
+.stage .sun{position:absolute;right:18px;top:14px;width:46px;height:46px;border-radius:50%;background:#fff;border:var(--bw) solid var(--line)}
+.stage .cnt{position:absolute;left:14px;top:12px;font-weight:800;font-size:13px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 8px;color:var(--text)}
+.ann{background:var(--pink);color:#fff;border:var(--bw) solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);font-weight:800;margin-bottom:16px}
+.podium{display:flex;align-items:flex-end;justify-content:center;height:150px;margin-top:6px}
+.podium .pl{display:flex;flex-direction:column;align-items:center;width:31%}
+.podium .bar{width:100%;border:var(--bw) solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font-family:'Bowlby One';font-size:22px;padding-top:4px;color:var(--ink)}
+.podium .p1 .bar{height:80px;background:var(--lime)}.podium .p2 .bar{height:56px;background:#fff}.podium .p3 .bar{height:40px;background:#ffb3d4}
+.podium .nm{font-weight:800;font-size:13px;margin:4px 0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big-num{font-family:'Bowlby One';font-size:34px;line-height:1}
+.section-t{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}
+
+/* ---------- chat ---------- */
+#v-chat{padding:0}
+#chatwrap{position:fixed;left:0;right:0;top:0;height:var(--vvh);display:flex;flex-direction:column;background:var(--bg)}
+#chathead{flex:none;padding:calc(var(--sat) + 8px) 12px 8px;border-bottom:var(--bw) solid var(--line);background:var(--card);display:flex;align-items:center}
+#chathead .t{flex:1;min-width:0;margin-left:8px}
+#chathead .t h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chathead .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pinbar{flex:none;background:var(--lime);color:var(--ink);border-bottom:var(--bw) solid var(--line);padding:7px 12px;font-size:14px;font-weight:700;display:flex;align-items:center}
+#pinbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:6px}
+#msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 6px}
+.dsep{text-align:center;margin:12px 0}.dsep span{background:var(--ink);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.m{display:flex;align-items:flex-end;margin:3px 0;max-width:100%}
+.m .av{width:30px;height:30px;font-size:13px;margin-right:6px}
+.m .av.ghost{visibility:hidden}
+.bub{max-width:78%;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 6px;padding:7px 11px 6px;box-shadow:var(--shs);position:relative;word-wrap:break-word;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none}
+.m.me{justify-content:flex-end}
+.m.me .bub{background:var(--blue);color:#fff;border-radius:18px 18px 6px 18px}
+.m.me .bub a{color:var(--lime)}
+.m.bot .bub{background:var(--lime);color:var(--ink)}
+.m.sys{justify-content:center}.m.sys .bub{background:var(--pink);color:#fff;font-weight:700;font-size:14px;text-align:center;max-width:90%;border-radius:14px}
+.bub .who{font-weight:800;font-size:12px;margin-bottom:1px}
+.bub .tm{font-size:10px;opacity:.65;text-align:right;margin-top:2px}
+.bub .txt{white-space:pre-wrap;line-height:1.3}
+.bub .ment{background:var(--pink);color:#fff;border-radius:6px;padding:0 3px;font-weight:800}
+.m.me .bub .ment{background:var(--lime);color:var(--ink)}
+.bub .quote{border-left:4px solid var(--pink);background:rgba(127,127,127,.15);border-radius:8px;padding:4px 8px;margin:2px 0 5px;font-size:13px}
+.bub .quote b{display:block;font-size:12px}
+.bub img.ph{display:block;max-width:100%;width:240px;min-height:120px;border-radius:12px;border:2px solid var(--line);margin:3px 0;background:var(--soft);object-fit:cover}
+.reacts{display:flex;flex-wrap:wrap;margin-top:3px}
+.reacts span{background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:99px;font-size:12px;padding:0 6px;margin:2px 4px 0 0;font-weight:800}
+.reacts span.mine{background:var(--lime);color:var(--ink)}
+#typing{flex:none;font-size:12px;color:var(--muted);padding:0 14px;height:16px;font-weight:700}
+#replybar{flex:none;display:flex;align-items:center;padding:6px 12px;background:var(--soft);border-top:2px solid var(--line);font-size:13px}
+#replybar div{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#quick{flex:none;display:flex;overflow-x:auto;padding:6px 10px 0;-webkit-overflow-scrolling:touch}
+#quick .chip{font-size:13px;padding:4px 10px}
+#mentions{flex:none;display:flex;overflow-x:auto;padding:6px 10px 0}
+#composer{flex:none;display:flex;align-items:flex-end;padding:8px 10px calc(var(--sab) + 86px)}
+body.kb #composer{padding-bottom:8px}
+#composer .ib{width:44px;height:44px;flex:none;border:var(--bw) solid var(--line);border-radius:14px;background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shs)}
+#composer .ib.send{background:var(--pink);color:#fff}
+#composer textarea{flex:1;margin:0 8px;min-height:44px;max-height:120px;border:var(--bw) solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card);resize:none;outline:none;font-size:16px;line-height:1.25}
+.emo-row{display:flex;justify-content:space-between;margin-bottom:14px}
+.emo-row button{font-size:28px;width:48px;height:48px;border:2px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer}
+.menu button{display:block;width:100%;text-align:left;border:0;border-bottom:2px dashed var(--soft);background:none;padding:13px 4px;font-weight:700;font-size:16px;cursor:pointer;color:var(--text)}
+.menu button:last-child{border-bottom:0}
+.viewer{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:400;display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:100%;max-height:100%}
+.viewer .x{position:absolute;top:calc(var(--sat) + 12px);right:12px}
+.viewer .cap{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:14px 16px calc(var(--sab) + 14px);background:linear-gradient(transparent,rgba(0,0,0,.8))}
+
+/* ---------- giochi / party ---------- */
+.tile{background:var(--card);border:var(--bw) solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:14px 12px;cursor:pointer;position:relative;min-height:118px}
+.tile:active{transform:translate(2px,2px);box-shadow:var(--shs)}
+.tile .e{font-size:34px;line-height:1}
+.tile h3{margin-top:6px;font-size:16px;line-height:1.1}
+.tile .s{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+.tile .rec{position:absolute;top:10px;right:10px}
+.tile.c1{background:var(--lime);color:var(--ink)}.tile.c1 .s{color:#4a4a2a}
+.tile.c2{background:var(--pink);color:#fff}.tile.c2 .s{color:#ffe3ef}
+.tile.c3{background:var(--blue);color:#fff}.tile.c3 .s{color:#d6daff}
+.arena{position:relative;background:var(--card);border:var(--bw) solid var(--line);border-radius:22px;box-shadow:var(--sh);min-height:330px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;touch-action:manipulation}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px}
+.hud span{background:var(--ink);color:#fff;border-radius:10px;padding:3px 10px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px;width:100%}
+.mem div{height:72px;border:var(--bw) solid var(--line);border-radius:14px;background:var(--blue);font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.mem div.open{background:var(--card)}.mem div.done{background:var(--lime);opacity:.75}
+.simon{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;width:100%;max-width:300px}
+.simon div{height:120px;border:var(--bw) solid var(--line);border-radius:22px;opacity:.55;cursor:pointer;transition:opacity .1s,transform .1s}
+.simon div.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 0 4px #fff}
+.whack{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px;width:100%}
+.whack div{height:86px;border:var(--bw) solid var(--line);border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-family:'Bowlby One';font-size:24px;cursor:pointer}
+.whack div.yes{background:var(--lime);color:var(--ink)}.whack div.no{background:var(--pink);color:#fff}
+.choices{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;width:100%;margin-top:14px}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);grid-gap:6px;justify-content:center;margin-top:12px}
+.dpad button{height:54px;border:var(--bw) solid var(--line);border-radius:14px;background:var(--card);font-size:22px;box-shadow:var(--shs);color:var(--text)}
+canvas{max-width:100%;touch-action:none}
+.cardbig{background:var(--card);border:var(--bw) solid var(--line);border-radius:24px;box-shadow:var(--sh);padding:26px 18px;text-align:center;font-size:21px;font-weight:800;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.cardbig .k{font-family:'Bowlby One';font-size:14px;margin-bottom:10px;opacity:.7;font-weight:400}
+.bomb{font-size:120px;line-height:1;cursor:pointer;transition:transform .1s}
+.bomb.tick{animation:tick .5s infinite}
+@keyframes tick{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.08) rotate(3deg)}}
+.boom{animation:boom .6s}
+@keyframes boom{0%{transform:scale(1)}40%{transform:scale(1.8)}100%{transform:scale(1)}}
+.ball{width:200px;height:200px;border-radius:50%;background:var(--ink);border:var(--bw) solid var(--line);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;margin:10px auto;cursor:pointer}
+.ball div{width:110px;height:110px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;padding:10px;text-align:center;line-height:1.15}
+.ball.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-12px) rotate(-6deg)}40%{transform:translateX(12px) rotate(6deg)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+
+/* ---------- altro ---------- */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);grid-gap:4px}
+.cal .h{text-align:center;font-weight:800;font-size:12px;color:var(--muted)}
+.cal .d{height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:800;font-size:14px;padding:3px 4px;cursor:pointer;position:relative}
+.cal .d.out{opacity:.25;pointer-events:none}
+.cal .d.today{background:var(--lime);color:var(--ink)}
+.cal .d.sel{box-shadow:0 0 0 3px var(--pink)}
+.cal .d i{position:absolute;bottom:4px;left:4px;width:8px;height:8px;border-radius:50%;background:var(--blue);border:1px solid var(--line)}
+.cal .d i.b{left:14px;background:var(--pink)}
+.bar-wrap{height:26px;border:2px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden;position:relative;margin-top:6px}
+.bar-wrap div{height:100%;background:var(--lime)}
+.bar-wrap span{position:absolute;left:8px;top:2px;font-weight:800;font-size:13px;color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:6px}
+.gal div{padding-top:100%;border:2px solid var(--line);border-radius:10px;background:var(--soft) center/cover no-repeat;cursor:pointer}
+.pearl{background:var(--card);border:var(--bw) solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px;margin-bottom:14px;position:relative}
+.pearl .q{font-size:19px;font-weight:800;line-height:1.25}
+.pearl .q:before{content:'“';font-family:'Bowlby One';color:var(--pink);font-size:30px;line-height:0;margin-right:3px;vertical-align:-8px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px}
+.badge{text-align:center;border:2px solid var(--line);border-radius:14px;padding:8px 2px;background:var(--card);font-size:11px;font-weight:800;line-height:1.1}
+.badge .e{font-size:26px;display:block;margin-bottom:3px}
+.badge.off{opacity:.28;filter:grayscale(1)}
+.wheel-wrap{position:relative;width:300px;max-width:100%;margin:0 auto}
+.wheel-wrap .ptr{position:absolute;left:50%;top:-6px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--ink);z-index:2}
+@media (prefers-color-scheme: dark){.wheel-wrap .ptr{border-top-color:var(--lime)}}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.switch{display:flex;align-items:center;justify-content:space-between;font-weight:800;padding:8px 0}
+.switch input{width:22px;height:22px;accent-color:var(--pink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="fb.js"></script>
+<script>
+/* =====================================================================
+   TESTI — insulti, imprecazioni, carte... (modificabili a piacere)
+   {n} viene sostituito con il nome di un membro.
+   ===================================================================== */
+var T = {
+insulti:[
+"{n}, hai il carisma di un ombrello rotto in una giornata di sole.",
+"{n} è così lento che pure il Wi-Fi della nonna lo sorpassa.",
+"Se l'indecisione fosse uno sport, {n} starebbe ancora scegliendo la maglia.",
+"{n}, la tua playlist sembra la sala d'attesa del dentista.",
+"{n} ha la memoria di un pesce rosso in vacanza.",
+"Ho visto più grinta in un budino alla vaniglia che in {n}.",
+"{n}, sei l'unica persona capace di perdersi in un ascensore.",
+"{n} ha l'eleganza di un piccione sul monopattino.",
+"{n}, le tue battute hanno bisogno del foglietto illustrativo.",
+"Se la pigrizia pagasse, {n} sarebbe miliardario. Ma è troppo pigro per riscuotere.",
+"{n}, cucini così male che pure il microonde ha chiesto le ferie.",
+"{n} è come il Bluetooth: si disconnette sul più bello.",
+"{n}, hai il senso dell'orientamento di una lavatrice in centrifuga.",
+"Il navigatore quando vede {n} dice solo: «arrangiati».",
+"{n}, sei puntuale come un treno regionale il giorno dello sciopero.",
+"{n} ha più scuse che neuroni accesi alle 8 di mattina.",
+"{n}, se fossi un dolce saresti una crostata senza marmellata.",
+"{n} balla come un tagliaerba che ha visto un fantasma.",
+"{n}, il tuo talento nascosto è nascosto benissimo.",
+"{n}, hai l'energia di un telefono al 2% senza caricatore.",
+"Anche Google si arrende quando cerca il senso di quello che dice {n}.",
+"{n}, sei il motivo per cui sugli shampoo scrivono le istruzioni.",
+"{n}, perfino il tuo riflesso fa finta di non conoscerti.",
+"{n} scrive messaggi così lunghi che servono i capitoli.",
+"{n}, se l'imbranataggine fosse arte saresti esposto al Louvre.",
+"{n} ha un cuore d'oro. Peccato per tutto il resto.",
+"{n}, hai la stessa utilità di un ombrello di carta.",
+"{n} è il tipo che applaude quando l'aereo atterra in un videogioco.",
+"{n}, la tua vita sociale ha meno movimento di un sasso in letargo.",
+"Quando {n} ha un'idea geniale, di solito è di qualcun altro.",
+"{n}, anche il tuo oroscopo ti ha lasciato in visualizzato.",
+"{n} fa i selfie col flash davanti allo specchio. Ogni volta.",
+"{n}, se la simpatia fosse benzina non arriveresti al semaforo.",
+"{n} è l'unico che riesce a perdere a sasso-carta-forbice contro se stesso."
+],
+insPezzi:{
+ a:["il carisma","l'agilità","la puntualità","il senso dell'umorismo","l'eleganza","la furbizia","la grinta","la memoria","il fascino","il ritmo"],
+ b:["di un frigorifero spento","di una ciabatta bagnata","di un criceto in pensione","di un panino della stazione","di un piccione sotto la pioggia","di una pianta grassa dimenticata","di un mocio usato","di un modem del 2004","di un calzino spaiato","di uno yogurt scaduto","di un lampione stanco","di una sedia di plastica"]
+},
+fotoCommenti:[
+"Questa foto ha bisogno di un avvocato.",
+"Bella foto. Peccato per il soggetto. 📸",
+"Ho visto meme più eleganti.",
+"Instagram ha appena chiesto di non pubblicarla.",
+"La stampo e la metto sul frigo per spaventare il formaggio.",
+"La fotocamera ha chiesto il trasferimento.",
+"{n}, mi sa che l'hai scattata col gomito.",
+"10 per il coraggio, 2 per tutto il resto.",
+"Prova a pulire l'obiettivo. Ah no, è proprio così.",
+"Capolavoro. Del genere horror.",
+"Questa entra di diritto nel museo delle cose discutibili.",
+"Mi si sono bruciati i pixel a guardarla."
+],
+complimenti:[
+"{n}, sei bravissimo a fare cose che nessuno ti ha chiesto.",
+"{n}, hai proprio un viso da radio.",
+"Ammiro {n}: sbaglia sempre con una sicurezza invidiabile.",
+"{n}, stai benissimo! Per uno appena sveglio... alle sei di sera.",
+"{n} è una persona unica. Per fortuna.",
+"{n}, cucini quasi come uno che sa cucinare.",
+"{n}, la tua sincerità è ammirevole, soprattutto quando nessuno te l'ha chiesta.",
+"{n}, hai un gusto ottimo. Almeno nello scegliere gli amici.",
+"Che bella maglia, {n}! Coraggiosa.",
+"{n}, sei la prova vivente che l'ottimismo non ha limiti.",
+"Con {n} non ci si annoia mai: c'è sempre qualcosa da sistemare.",
+"{n} ha la pazienza di un santo. Di quelli poco conosciuti.",
+"{n}, canti benissimo. Per uno sotto la doccia con l'acqua aperta.",
+"{n}, hai un sorriso che illumina la stanza. Tipo la spia del motore.",
+"{n}, sei intelligentissimo quando non parli.",
+"{n}, hai un'ottima memoria per le cose che non servono.",
+"Che coraggio {n}, uscire di casa così!",
+"{n}, sei il mio esempio. Di cosa non fare, ma comunque un esempio."
+],
+impr:{
+ a:["Mannaggia","Porca paletta,","Santa polenta,","Cribbio,","Perdindirindina,","Per mille cavatappi,","Sacripante,","Corpo di un pinguino,","Accipicchia,","Ostrega,"],
+ b:["la lavastoviglie","il cugino del vicino","la suocera del barista","lo scontrino lungo un metro","la ciabatta sinistra","il criceto","il parcheggiatore abusivo","il frigorifero","lo stendino","il tostapane","la zanzara tigre","il calzino spaiato","la stampante","il monopattino","la pentola a pressione","il Wi-Fi del condominio","il piccione","la pianta grassa","il telecomando","il carrello della spesa","lo yogurt scaduto","la caldaia","il navigatore","la tapparella"],
+ c:["in sciopero alle tre di notte","che balla il liscio in tangenziale","col raffreddore e senza fazzoletti","in ritardo dal dentista","che canta Sanremo stonato","che vince al bingo senza giocare","in infradito sulla neve","che litiga col navigatore","con la batteria al due per cento","che perde le chiavi in piscina","travestito da tostapane","che si offende per niente","a Rimini senza crema solare","che russa in tre lingue","in coda alle poste da martedì","che chiama col numero privato","senza aver letto le istruzioni","che parcheggia in doppia fila","col mal di mare in piscina","che fa la dieta al buffet","che si aggiorna proprio adesso","che fa il karaoke al funerale del criceto"]
+},
+scuse:[
+"Non posso venire: il mio pesce rosso ha una crisi esistenziale.",
+"Scusa il ritardo, un piccione mi ha guardato male e ho cambiato strada.",
+"Non ho risposto perché il telefono era in modalità «non ho voglia».",
+"Mi sono addormentato sul divano e il divano non mi lasciava andare.",
+"Ho perso le chiavi dentro casa. Da fuori.",
+"Mia nonna ha cambiato la password del Wi-Fi e non mi fa uscire.",
+"C'era il sole in un modo che non mi convinceva.",
+"Ho aiutato una lumaca ad attraversare la strada. Ci abbiamo messo tre ore.",
+"Il navigatore mi ha portato in Svizzera.",
+"Ho un appuntamento importantissimo con il mio letto.",
+"Sono allergico ai lunedì e oggi è quasi lunedì.",
+"Stavo battendo il mio record a un gioco, non potevo mollare.",
+"Mi si è incastrato il maglione e sono rimasto prigioniero.",
+"Il gatto dormiva sulle mie scarpe: svegliarlo sarebbe stato un crimine.",
+"L'oroscopo sconsigliava le uscite.",
+"La lavatrice mi ha mangiato tutti i calzini.",
+"Mi sono messo a pensare e ho perso la cognizione del tempo.",
+"Ho promesso alla mia pianta che stasera stavo con lei.",
+"C'era troppo traffico sul divano.",
+"Il microonde ha fatto un rumore strano e sono rimasto a sorvegliarlo."
+],
+sopr:{
+ pre:["Capitan","Dottor","Sua Maestà","Il Magnifico","Professor","Lord","Baby","Agente Segreto"],
+ post:["Mani di Burro","Turbo","lo Smemorato","Spaccatutto","il Navigatore Perduto","Cuor di Panna","Formaggino","Pantofola d'Oro","Sbadiglio Cosmico","Polpetta Ribelle","Ciabatta Volante","Bradipo Imperiale","il Leggendario","dei Navigli","del Sabato Sera","Mozzarella Spaziale","Tornado di Periferia","Pinguino Elegante"]
+},
+bar:[
+"Si stava meglio quando si stava peggio.",
+"Il calcio di una volta, quello sì che era calcio.",
+"Io l'avevo detto, ma nessuno mi ascolta.",
+"Ai miei tempi con mille lire ci facevi la settimana.",
+"Il problema è che manca la mentalità.",
+"Se comandassi io, in tre giorni sistemerei tutto.",
+"Il caffè qui è buono, ma quello di casa mia è un'altra cosa.",
+"Non c'è più l'inverno di una volta.",
+"Lavorare stanca, ma anche non lavorare non scherza.",
+"L'allenatore? Lo farei meglio io da qui.",
+"Ma tu lo sai quanto costa la benzina?",
+"Le mezze stagioni non ci sono più.",
+"Fidati, conosco un tipo che conosce un tipo.",
+"Il segreto della vita è la pasta al dente.",
+"La dieta inizia lunedì. Come sempre.",
+"Una volta ho visto un calciatore famoso in autogrill. Era di spalle, ma era lui.",
+"Se mi davano retta nel '98, adesso eravamo ricchi.",
+"Ci vuole il fisico, ragazzi. Ci vuole il fisico.",
+"Ultimo giro e poi andiamo. Lo dico da tre ore.",
+"Il vero problema sono i giovani. Anche se il giovane ero io."
+],
+palla:[
+"Sì, senza dubbio.","Assolutamente no.","Chiedi a tua nonna.","Le stelle dicono di sì, ma sono un po' brille.","Mah, forse.","Neanche per sogno.","Certo, quando gli asini voleranno.","Sì, ma solo di martedì.","Il destino dice: «boh».","Ovvio. Ma non dirlo in giro.","Riprova dopo un caffè.","Le probabilità sono buone, il soggetto un po' meno.","No, e smettila di chiedere.","Sì al 100%. Forse 80. Diciamo 50.","Assolutamente sì!","Meglio non saperlo.","Tutto è possibile, tranne questo.","Chiedi a {n}, lui/lei lo sa."
+],
+verita:[
+"Qual è la cosa più imbarazzante che hai cercato su internet?",
+"Chi del gruppo chiameresti per nascondere un cadavere (finto)?",
+"Qual è la bugia più grossa che hai detto ai tuoi genitori?",
+"Qual è il tuo talento più inutile?",
+"Chi del gruppo ti fa più ridere e chi meno?",
+"Qual è la figuraccia peggiore della tua vita?",
+"Cosa faresti con un milione di euro domani?",
+"Qual è la canzone che ascolti di nascosto?",
+"Hai mai finto di stare male per non uscire con noi?",
+"Qual è il regalo più brutto che hai ricevuto?",
+"Chi del gruppo copieresti per un giorno?",
+"Qual è stata la tua cotta più strana?",
+"Qual è la cosa più stupida per cui hai pianto?",
+"Se dovessi eliminare un'app dal telefono per sempre, quale sarebbe?",
+"Qual è il messaggio che ti sei pentito di aver mandato?",
+"Che soprannome segreto daresti a ognuno di noi?",
+"Qual è la tua paura più ridicola?",
+"Cosa c'è nella tua cronologia che non vuoi far vedere?",
+"Chi del gruppo sarebbe il peggior compagno di stanza?",
+"Hai mai rubato qualcosa, anche piccolissima?"
+],
+veritaP:[
+"Chi del gruppo trovi più attraente?",
+"Qual è stato il tuo primo bacio e com'è andato?",
+"Hai mai avuto una cotta per qualcuno del gruppo?",
+"Qual è il posto più strano dove hai baciato qualcuno?",
+"Qual è il messaggio più audace che hai mai mandato?",
+"Ti sei mai fatto/a stalkerare il profilo di un ex? Quanto indietro sei andato/a?",
+"Qual è il tuo tipo ideale, descritto senza filtri?",
+"Qual è stato l'appuntamento peggiore della tua vita?",
+"Hai mai mentito su un'uscita romantica per vantarti?",
+"Chi è l'ultima persona che hai sognato?",
+"Hai mai mandato un messaggio alla persona sbagliata? Cosa diceva?",
+"Cosa ti fa perdere subito interesse per qualcuno?",
+"Con chi del gruppo andresti su un'isola deserta e perché?",
+"Qual è la tua mossa di seduzione (fallimentare) preferita?",
+"Ti sei mai innamorato/a di un personaggio dei cartoni?"
+],
+obblighi:[
+"Imita un membro del gruppo finché qualcuno indovina chi è.",
+"Parla con un accento straniero per i prossimi 3 turni.",
+"Manda un vocale in chat cantando il ritornello di una canzone.",
+"Fai 15 flessioni (o almeno provaci).",
+"Lascia che il gruppo scriva il tuo prossimo stato.",
+"Racconta una barzelletta: se nessuno ride, ne racconti un'altra.",
+"Fai la sfilata di moda per la stanza.",
+"Balla senza musica per 30 secondi.",
+"Fai una dichiarazione d'amore drammatica a un oggetto della stanza.",
+"Parla solo in rima fino al tuo prossimo turno.",
+"Fai finta di essere un telecronista e commenta quello che fa il gruppo per 1 minuto.",
+"Mostra l'ultima foto della tua galleria.",
+"Tieni un cubetto di ghiaccio in mano finché si scioglie (o finché resisti).",
+"Fai il verso di 5 animali diversi di fila.",
+"Fatti fare un'acconciatura dal gruppo.",
+"Scrivi in chat «Sono il più bello/la più bella della banda» e non spiegare niente.",
+"Recita una pubblicità inventata di un oggetto a caso.",
+"Fai un complimento sincero a ognuno dei presenti.",
+"Cammina come un pinguino fino alla porta e ritorno.",
+"Lascia che qualcuno mandi un'emoji a caso al tuo ultimo contatto (amico stretto)."
+],
+obblighiP:[
+"Fai un complimento romantico alla persona alla tua destra.",
+"Mostra la chat più recente con la tua cotta (anche solo il nome).",
+"Balla in modo sensuale per 20 secondi.",
+"Fai la tua migliore faccia seducente e mandala in chat.",
+"Lascia che il gruppo legga i tuoi ultimi 3 messaggi inviati.",
+"Racconta il tuo appuntamento più imbarazzante con tutti i dettagli.",
+"Dai un bacio sulla guancia alla persona scelta dal gruppo.",
+"Scrivi una poesia d'amore di 4 righe per qualcuno del gruppo.",
+"Imita il modo in cui ci provi con qualcuno.",
+"Siediti in braccio a qualcuno fino al prossimo turno.",
+"Fai una serenata alla persona alla tua sinistra.",
+"Racconta il sogno più strano che hai fatto su qualcuno.",
+"Lascia che il gruppo scelga la tua prossima foto profilo per 24 ore.",
+"Mima la tua proposta di matrimonio ideale.",
+"Rispondi «sì» a tutto quello che ti chiedono per 2 minuti (entro i limiti!)."
+],
+nonhomai:[
+"Non ho mai finto di conoscere una canzone.","Non ho mai mangiato qualcosa caduto per terra.","Non ho mai dimenticato il compleanno di un amico.","Non ho mai pianto per un film d'animazione.","Non ho mai fatto finta di essere al telefono per evitare qualcuno.","Non ho mai sbagliato a mandare un messaggio.","Non ho mai dormito più di 14 ore di fila.","Non ho mai preso un treno sbagliato.","Non ho mai cantato a squarciagola in macchina da solo.","Non ho mai mentito sulla mia età.","Non ho mai stalkerato un profilo fino a foto di anni fa.","Non ho mai rotto qualcosa e dato la colpa a un altro.","Non ho mai riso a un funerale.","Non ho mai bruciato l'acqua della pasta.","Non ho mai fatto spoiler apposta.","Non ho mai parlato da solo per strada.","Non ho mai mangiato una pizza intera da solo.","Non ho mai perso le chiavi due volte nello stesso giorno.","Non ho mai fatto un selfie in bagno.","Non ho mai inventato una scusa assurda per non uscire.","Non ho mai litigato con un videogioco.","Non ho mai salutato qualcuno che salutava un altro.","Non ho mai usato lo stesso vestito tre giorni di fila.","Non ho mai fatto ghosting.","Non ho mai preso una multa."
+],
+nonhomaiP:[
+"Non ho mai baciato qualcuno conosciuto la sera stessa.","Non ho mai avuto una cotta per un amico di un amico.","Non ho mai scritto a un ex alle 3 di notte.","Non ho mai mentito su un appuntamento.","Non ho mai baciato qualcuno di questo gruppo.","Non ho mai ricevuto una dichiarazione d'amore imbarazzante.","Non ho mai fatto il primo passo.","Non ho mai usato un'app di incontri.","Non ho mai dato un bacio a un gioco della bottiglia.","Non ho mai sognato qualcuno dei presenti.","Non ho mai avuto due cotte contemporaneamente.","Non ho mai fatto finta di non vedere il messaggio di una cotta."
+],
+probabile:[
+"...si perda in un centro commerciale?","...diventi famoso su internet per sbaglio?","...dimentichi il proprio compleanno?","...finisca in TV a un quiz?","...si addormenti a una festa?","...mangi l'ultima fetta senza chiedere?","...arrivi in ritardo al proprio matrimonio?","...adotti dieci gatti?","...vinca alla lotteria e perda il biglietto?","...pianga guardando una pubblicità?","...si faccia un tatuaggio di cui pentirsi?","...parli con le piante?","...organizzi la festa a sorpresa e la spoileri?","...sopravviva a un'apocalisse zombie?","...rimanga chiuso fuori casa in pigiama?","...faccia un viaggio da solo dall'altra parte del mondo?","...mandi un vocale di 10 minuti?","...diventi milionario?","...cada dalle scale davanti a tutti?","...si innamori in vacanza?","...litighi con un bambino a un gioco?","...risponda «arrivo» mentre è ancora a letto?","...apra un ristorante e lo chiuda dopo un mese?","...si dimentichi dove ha parcheggiato?","...diventi sindaco della città?"
+],
+categorie:[
+"Cose che trovi in frigo","Nomi di animali","Città italiane","Cantanti","Cose che fanno rumore","Marche di qualsiasi cosa","Film","Cose rotonde","Lavori","Sport","Cose che porti in vacanza","Frutta e verdura","Parolacce gentili (inventate)","Personaggi dei cartoni","Cose che si rompono","Paesi del mondo","Piatti tipici","Cose che si trovano a scuola","Nomi propri","Oggetti del bagno","Cose che fanno paura","Mezzi di trasporto","Cose verdi","Scuse per non uscire","Cose che si regalano"
+],
+penitenze:[
+"Offri un giro a tutti (anche solo d'acqua).","Fai 10 squat cantando.","Manda in chat un selfie con la faccia più brutta che puoi.","Imita una gallina per 15 secondi.","Parla in terza persona per i prossimi 10 minuti.","Fatti scrivere qualcosa sulla mano dal gruppo.","Lascia che il gruppo scelga la tua prossima foto profilo nell'app.","Racconta un segreto innocuo.","Canta l'inno nazionale a voce alta.","Fai un complimento esagerato a chi ti sta antipatico (scherzando).","Bevi un bicchiere d'acqua tutto d'un fiato.","Balla la macarena.","Fai una dichiarazione d'amore alla pianta più vicina.","Per il prossimo giro rispondi solo con «certamente, capo».","Paghi tu il prossimo caffè."
+],
+chiE:["Secondo me è {n}, senza dubbio.","Facile: {n}.","Ho fatto i calcoli: {n}.","Non voglio fare nomi... ma è {n}.","Tutti sanno che è {n}.","Il bot ha deciso: {n}! Niente ricorsi."],
+lettere:"ABCDEFGILMNOPRSTUV",
+/* ---- MODALITÀ SENZA CENSURA (attivabile/disattivabile dal pannello admin) ---- */
+bestemmie:["Porco Dio","Dio cane","Porca Madonna","Dio porco","Madonna maiala","Dio boia","Porco il Signore","Dio bestia","Madonna troia","Cristo santo inchiodato","Dio maiale","Porca la Madonna ladra","Dio impestato","Madonna puttana","Dio serpente","Gesù Cristo in motorino","Dio assassino","Porco Gesù","Dio ladro","Madonna cagna"],
+bestPezzi:{
+ a:["Porco Dio","Dio cane","Porca Madonna","Dio boia","Madonna maiala","Dio porco","Cristo inchiodato","Dio bestia","Porco il Signore","Madonna ladra"],
+ c:["e tutti i santi in fila alla cassa","con il presepe in fiamme","e San Pietro in ciabatte","e gli apostoli ubriachi","col rosario annodato","e tutto il paradiso in sciopero","e la Sacra Famiglia in tangenziale","e il prete che dorme in sagrestia"]
+},
+insultiForti:[
+"{n}, sei un coglione certificato ISO 9001.",
+"{n}, sei così stronzo che pure il tuo cane finge di non conoscerti.",
+"{n}, hai il cervello di una zanzara ubriaca, e la zanzara si offende.",
+"{n}, ogni volta che apri bocca un neurone si licenzia.",
+"{n}, sei la prova che anche il nulla può parlare.",
+"{n}, cazzo, sei riuscito a deludere pure chi non si aspettava niente.",
+"{n}, sei inutile come una forchetta nel brodo, porca miseria.",
+"{n}, hai la faccia di uno che perde a tris contro una gallina.",
+"{n}, sei talmente sfigato che se compri un cimitero la gente smette di morire.",
+"{n}, testa di cazzo con le gambe.",
+"{n}, sei un rompicoglioni a tempo pieno, con gli straordinari.",
+"{n}, vaffanculo con affetto. Ma tanto vaffanculo."
+]
+};
+
+/* =====================================================================
+   NUCLEO DELL'APP
+   ===================================================================== */
+var S = { uid:null, me:undefined, pub:undefined, members:{}, mlist:[], pres:{}, cfg:{}, msgs:[], scores:[], weekly:[], events:[], polls:[], pearls:[], bills:[], cards:[],
+  view:'home', replyTo:null, started:false, screen:'', imgs:{} };
+var COLORS = ['#2b3dff','#ff4d9d','#d4ff3a','#ff8a00','#00c2a8','#9b5cff','#ff3b3b','#ffd400','#00a3ff','#7ddc1f','#ff6ec7','#8b5a2b'];
+var EMO = [['lol','😂'],['love','❤️'],['fire','🔥'],['dead','💀'],['ok','👍'],['wow','😮']];
+var DAY = 86400000;
+
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function now() { return Date.now(); }
+var toastT;
+function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2300); }
+function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 30); } catch (e) {} }
+function isLight(hex) { hex = (hex || '#000').replace('#', ''); var r = parseInt(hex.substr(0,2),16), g = parseInt(hex.substr(2,2),16), b = parseInt(hex.substr(4,2),16); return (r*299 + g*587 + b*114) / 1000 > 165; }
+function mem(uid) { return S.members[uid] || null; }
+function nm(uid) { if (uid === 'bot') return 'Bot Insolente'; var m = S.members[uid]; return m ? m.name : 'Ex membro'; }
+function colOf(uid) { if (uid === 'bot') return '#d4ff3a'; var m = S.members[uid]; return m ? m.color : '#888'; }
+function avatar(uid, cls) {
+  if (uid === 'bot') return '<div class="av ' + (cls || '') + '" style="background:var(--lime);color:var(--ink)">🤖</div>';
+  var m = S.members[uid] || {}; var c = m.color || '#888';
+  var st = 'background-color:' + c + ';color:' + (isLight(c) ? '#14132b' : '#fff');
+  if (m.photo) st += ';background-image:url(' + m.photo + ')';
+  return '<div class="av ' + (cls || '') + '" style="' + st + '">' + (m.photo ? '' : esc((m.name || '?').charAt(0).toUpperCase())) + '</div>';
+}
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function todayKey() { return dayKey(now()); }
+function fmtTime(t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+var GIORNI = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+function fmtDate(key) { var p = key.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()]; }
+function fmtDay(t) { var k = dayKey(t); if (k === todayKey()) return 'Oggi'; if (k === dayKey(now() - DAY)) return 'Ieri'; return fmtDate(k); }
+function weekNum(t) { var d = new Date(t || now()); d.setHours(12, 0, 0, 0); return Math.floor((d - new Date(2024, 0, 1, 12)) / (7 * DAY)); }
+function euro(n) { return (Math.round(n * 100) / 100).toFixed(2).replace('.', ',') + ' €'; }
+function approved() { return S.mlist; }
+function isAdmin() { return S.pub && S.pub.adminUid === S.uid; }
+function fill(s, name) { return String(s).replace(/\{n\}/g, name || nm(pick(S.mlist.map(function (m) { return m.id; })) || S.uid)); }
+function randMember(exclude) { var l = S.mlist.filter(function (m) { return m.id !== exclude; }); if (!l.length) l = S.mlist; return l.length ? pick(l) : null; }
+function findMember(q) {
+  q = (q || '').replace(/^@/, '').trim().toLowerCase(); if (!q) return null;
+  var l = S.mlist;
+  return l.find(function (m) { return m.name.toLowerCase() === q; }) || l.find(function (m) { return m.name.toLowerCase().indexOf(q) === 0; }) || l.find(function (m) { return m.name.toLowerCase().indexOf(q) >= 0; }) || null;
+}
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { toast('Copiato! 📋'); }, function () { copyOld(t); });
+  copyOld(t);
+}
+function copyOld(t) { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copiato! 📋'); } catch (e) { toast('Non riesco a copiare'); } ta.remove(); }
+function appLink() { return location.origin + location.pathname.replace(/index\.html$/, ''); }
+function err(e) { console.warn(e); toast(e && e.code === 'permission-denied' ? 'Permesso negato 🚫' : 'Errore: ' + ((e && (e.code || e.message)) || e)); }
+
+/* ---------- generatori di testo ---------- */
+// Modalità senza censura: attiva di default, l'admin la può spegnere dal pannello.
+function noCensor() { return !S.cfg || S.cfg.bestemmie !== false; }
+// Aggiunge una bestemmia all'inizio o alla fine del testo (solo in modalità senza censura).
+function spice(text, prob) {
+  if (!noCensor() || Math.random() > (prob == null ? 0.65 : prob)) return text;
+  var b = pick(T.bestemmie);
+  var nome = S.mlist.some(function (m) { return text.indexOf(m.name) === 0; });
+  return Math.random() < 0.5 ? b + ', ' + (nome ? text : text.charAt(0).toLowerCase() + text.slice(1)) : text.replace(/[.!?]*$/, '') + '. ' + b + '!';
+}
+var GEN = {
+  insulto: function (n) {
+    var r = Math.random(), t;
+    if (noCensor() && r < 0.35) t = fill(pick(T.insultiForti), n);
+    else if (r < 0.7) t = fill(pick(T.insulti), n);
+    else t = fill('{n}, hai ' + pick(T.insPezzi.a) + ' ' + pick(T.insPezzi.b) + '.', n);
+    return spice(t);
+  },
+  imprecazione: function () {
+    if (noCensor() && Math.random() < 0.75) {
+      var p = T.bestPezzi;
+      return Math.random() < 0.5 ? pick(p.a) + ', ' + pick(T.impr.b) + ' ' + pick(T.impr.c) + '!' : pick(p.a) + ' ' + pick(p.c) + '!';
+    }
+    return pick(T.impr.a) + ' ' + pick(T.impr.b) + ' ' + pick(T.impr.c) + '!';
+  },
+  complimento: function (n) { return spice(fill(pick(T.complimenti), n), 0.5); },
+  scusa: function () { return spice(pick(T.scuse), 0.5); },
+  soprannome: function (n) { n = n || nm(S.uid); return Math.random() < 0.5 ? pick(T.sopr.pre) + ' ' + n : n + ' ' + pick(T.sopr.post); },
+  bar: function () { return spice(pick(T.bar), 0.6); }
+};
+
+/* ---------- immagini ---------- */
+function compress(file, max, q, square) {
+  return new Promise(function (res, rej) {
+    var img = new Image(); var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, sx = 0, sy = 0, sw = w, sh = h;
+      if (square) { var m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; w = h = m; }
+      var s = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      var d = c.toDataURL('image/jpeg', q);
+      while (d.length > 900000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+      URL.revokeObjectURL(url); res(d);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Immagine non leggibile')); };
+    img.src = url;
+  });
+}
+function pickFile(cb) {
+  var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*';
+  i.style.position = 'fixed'; i.style.left = '-999px'; document.body.appendChild(i);
+  i.onchange = function () { if (i.files && i.files[0]) cb(i.files[0]); i.remove(); };
+  i.click();
+}
+var IMGP = {};
+function loadImg(id) {
+  if (S.imgs[id]) return Promise.resolve(S.imgs[id]);
+  if (IMGP[id]) return IMGP[id];
+  return IMGP[id] = DB.get('imgs/' + id).then(function (d) { if (d && d.d) { S.imgs[id] = d.d; return d.d; } return null; });
+}
+function hydrateImgs(root) {
+  $$('img[data-img]', root).forEach(function (im) {
+    var id = im.getAttribute('data-img'); if (im.getAttribute('src')) return;
+    loadImg(id).then(function (d) { if (d) im.src = d; });
+  });
+  $$('[data-bgimg]', root).forEach(function (el) {
+    var id = el.getAttribute('data-bgimg');
+    loadImg(id).then(function (d) { if (d) el.style.backgroundImage = 'url(' + d + ')'; });
+  });
+}
+function viewer(src, cap) {
+  var v = document.createElement('div'); v.className = 'viewer';
+  v.innerHTML = '<img src="' + src + '"><div class="btn sm x">✕ Chiudi</div>' + (cap ? '<div class="cap">' + esc(cap) + '</div>' : '');
+  v.onclick = function () { v.remove(); }; document.body.appendChild(v);
+}
+
+/* ---------- blob (pupazzetti) ---------- */
+function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function blobSVG(color, seed, size) {
+  var r = (hash(seed) % 1000) / 1000, r2 = (hash(seed + 'x') % 1000) / 1000;
+  var N = 8, pts = [], cx = 50, cy = 52;
+  for (var i = 0; i < N; i++) {
+    var a = (i / N) * Math.PI * 2 - Math.PI / 2;
+    var rad = 38 + 7 * Math.sin(i * 2.1 + r * 9) + 4 * Math.cos(i * 1.3 + r2 * 7);
+    var ry = rad * (0.95 + r * 0.15);
+    if (Math.sin(a) > 0.3) ry = Math.min(ry, 44); // base piatta
+    pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * ry]);
+  }
+  var d = '';
+  for (var j = 0; j < N; j++) {
+    var p = pts[j], q = pts[(j + 1) % N], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    if (j === 0) { var l = pts[N - 1]; d += 'M' + ((l[0] + p[0]) / 2).toFixed(1) + ' ' + ((l[1] + p[1]) / 2).toFixed(1); }
+    d += ' Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+  }
+  var ex = 6 + r2 * 6, mouth = r > 0.5 ? '<path d="M41 64 Q50 73 59 64" stroke="#14132b" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : '<ellipse cx="50" cy="66" rx="6" ry="' + (4 + r2 * 3).toFixed(1) + '" fill="#14132b"/>';
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100">' +
+    '<path d="' + d + '" fill="#14132b" transform="translate(4 4)"/>' +
+    '<path d="' + d + '" fill="' + color + '" stroke="#14132b" stroke-width="4"/>' +
+    '<circle cx="' + (50 - ex - 4) + '" cy="45" r="8" fill="#fff" stroke="#14132b" stroke-width="3"/><circle cx="' + (50 + ex + 4) + '" cy="45" r="8" fill="#fff" stroke="#14132b" stroke-width="3"/>' +
+    '<circle cx="' + (50 - ex - 2) + '" cy="46" r="3.6" fill="#14132b"/><circle cx="' + (50 + ex + 6) + '" cy="46" r="3.6" fill="#14132b"/>' +
+    mouth + '</svg>';
+}
+function isOnline(uid) { var p = S.pres[uid]; return !!(p && now() - p.t < 75000); }
+
+/* ---------- fogli e pagine ---------- */
+var PAGES = [];
+function sheet(html, mount) {
+  closeSheet();
+  var bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.id = 'sheetbg';
+  bg.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>';
+  bg.addEventListener('click', function (e) { if (e.target === bg) closeSheet(); });
+  document.body.appendChild(bg);
+  if (mount) mount(bg.querySelector('.sheet'));
+  return bg.querySelector('.sheet');
+}
+function closeSheet() { var s = $('#sheetbg'); if (s) s.remove(); }
+function openPage(title, render, opts) {
+  opts = opts || {};
+  var el = document.createElement('div'); el.className = 'page';
+  el.innerHTML = '<div class="page-head"><div class="back" data-act="back">‹</div><h2>' + esc(title) + '</h2></div><div class="pb"></div>';
+  document.body.appendChild(el);
+  var p = { el: el, body: el.querySelector('.pb'), render: render, onClose: opts.onClose, refresh: opts.refresh };
+  PAGES.push(p); render(p.body, p);
+  return p;
+}
+function closePage() { var p = PAGES.pop(); if (p) { if (p.onClose) p.onClose(); p.el.remove(); } }
+function confirmBox(text, okLabel, cb) {
+  sheet('<h2>' + esc(text) + '</h2><div class="grid2" style="margin-top:18px"><div class="btn" data-act="closesheet">Annulla</div><div class="btn pink" id="okbtn">' + esc(okLabel || 'Sì') + '</div></div>',
+    function (s) { $('#okbtn', s).onclick = function () { closeSheet(); cb(); }; });
+}
+
+/* ---------- aggiornamento schermo (raggruppato) ---------- */
+var dirtyT = null;
+function dirty() {
+  if (dirtyT) return;
+  dirtyT = setTimeout(function () {
+    dirtyT = null;
+    if (!S.started) return;
+    renderView();
+    var p = PAGES[PAGES.length - 1];
+    if (p && p.refresh) { var a = document.activeElement; if (!(a && p.el.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) p.refresh(p.body, p); }
+    updateBadges();
+  }, 40);
+}
+
+/* =====================================================================
+   AVVIO E ACCESSO
+   ===================================================================== */
+function setVV() {
+  var vv = window.visualViewport; var h = vv ? vv.height : window.innerHeight;
+  document.documentElement.style.setProperty('--vvh', h + 'px');
+  var cw = $('#chatwrap'); if (cw) cw.style.top = (vv ? vv.offsetTop : 0) + 'px';
+}
+function setupViewport() {
+  setVV();
+  if (window.visualViewport) { visualViewport.addEventListener('resize', function () { setVV(); if (S.view === 'chat') scrollChat(); }); visualViewport.addEventListener('scroll', setVV); }
+  window.addEventListener('resize', setVV);
+  document.addEventListener('focusin', function (e) { if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') document.body.classList.add('kb'); });
+  document.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !/INPUT|TEXTAREA/.test(a.tagName)) { document.body.classList.remove('kb'); setVV(); } }, 80); });
+}
+function isStandalone() { return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function isAndroid() { return /android/i.test(navigator.userAgent); }
+/* ---------- installazione (Android: pulsante "Installa"; iPhone: istruzioni) ---------- */
+var INSTALL_EVT = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTALL_EVT = e; if (S.started) dirty(); });
+window.addEventListener('appinstalled', function () { INSTALL_EVT = null; localStorage.setItem('banda_installed', '1'); toast('App installata! 🎉 Aprila dalla schermata Home'); if (S.started) dirty(); });
+function showInstallBanner() { return !isStandalone() && !localStorage.getItem('banda_installed') && !sessionStorage.getItem('banda_hide_inst'); }
+function installHtml() {
+  return '<div class="card lime" style="margin-bottom:16px"><div class="row"><div style="font-size:30px">📲</div><div class="grow"><b>Installa La Banda</b><div class="small">Così la apri dalla schermata Home come una vera app.</div></div><div class="btn sm" data-act="hideinst">✕</div></div>' +
+    '<div class="btn ink full" style="margin-top:10px" data-act="install">Installa</div></div>';
+}
+function actHideInst() { sessionStorage.setItem('banda_hide_inst', '1'); dirty(); };
+function actInstall() {
+  if (INSTALL_EVT) { INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.then(function () { INSTALL_EVT = null; }); return; }
+  var ios = isIOS();
+  sheet('<h2>Installa l\'app</h2>' + (ios ?
+    '<div class="step"><b class="n">1</b><div>In <b>Safari</b> tocca <b>Condividi</b> (quadrato con la freccia ⬆️).</div></div><div class="step"><b class="n">2</b><div>Scegli <b>«Aggiungi alla schermata Home»</b> → <b>Aggiungi</b>.</div></div><div class="step"><b class="n">3</b><div>Apri l\'app dalla Home. ⚠️ Su iPhone dovrai rifare il profilo lì dentro (Safari e app non condividono i dati).</div></div>' :
+    '<div class="step"><b class="n">1</b><div>In <b>Chrome</b> tocca i <b>tre puntini ⋮</b> in alto a destra.</div></div><div class="step"><b class="n">2</b><div>Scegli <b>«Installa app»</b> (o «Aggiungi a schermata Home») → <b>Installa</b>.</div></div><div class="step"><b class="n">3</b><div>Apri La Banda dalla Home: il tuo profilo c\'è già.</div></div><p class="small muted">Con Samsung Internet: menu ☰ → «Aggiungi pagina a» → «Schermata Home».</p>'));
+}
+
+function boot() {
+  setupViewport();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  document.addEventListener('click', onAct);
+  if (!DB) return renderNoConfig();
+  if (isIOS() && !isStandalone() && !sessionStorage.getItem('skipInstall') && DB.mode !== 'demo') return renderInstall();
+  setScreen('loading', '<div class="splash"><div class="logo">LA BANDA</div><p class="center bold">Carico la banda…</p></div>');
+  DB.ready().then(function (uid) {
+    S.uid = uid;
+    DB.on('meta/public', function (p) { S.pub = p; route(); }, null, function (e) { renderFatal('Non riesco a leggere il database (' + (e && e.code) + '). Hai pubblicato le regole di Firestore?'); });
+    DB.on('members/' + uid, function (m) { S.me = m; route(); }, null, function (e) { renderFatal('Errore profilo: ' + (e && e.code)); });
+  }).catch(function (e) {
+    renderFatal('Accesso non riuscito (' + (e && (e.code || e.message)) + '). Hai attivato l\'accesso "Anonimo" in Firebase Authentication?');
+  });
+}
+function setScreen(name, html) { if (S.screen === name) return false; S.screen = name; $('#app').innerHTML = html; return true; }
+
+function route() {
+  if (S.pub === undefined || S.me === undefined) return;
+  if (!S.pub || !S.pub.adminUid) { if (S.started) location.reload(); return renderCreateAdmin(); }
+  if (!S.me) { if (S.started) { location.reload(); return; } return renderJoin(); }
+  if (S.me.status === 'blocked') { stopApp(); return renderBlocked(); }
+  if (S.me.status !== 'approved') { stopApp(); return renderWaiting(); }
+  if (!S.started) startApp(); else dirty();
+}
+
+function renderNoConfig() {
+  S.screen = 'noconfig';
+  $('#app').innerHTML = '<div class="splash"><div class="logo">LA BANDA</div><div class="card stack">' +
+    '<h2>Manca la configurazione</h2><p>Apri il file <b>config.js</b> su GitHub e incolla i dati del tuo progetto Firebase (trovi tutto nella guida).</p>' +
+    '<p class="small muted">Vuoi solo dare un\'occhiata? Prova la modalità demo: i dati restano su questo telefono.</p>' +
+    '<a class="btn lime full" href="?demo=1">Prova la demo</a></div></div>';
+}
+function renderFatal(msg) {
+  S.screen = 'fatal';
+  $('#app').innerHTML = '<div class="splash"><div class="logo">OPS!</div><div class="card stack"><h2>Qualcosa non va</h2><p>' + esc(msg) + '</p><div class="btn blue full" onclick="location.reload()">Riprova</div></div></div>';
+}
+function renderInstall() {
+  S.screen = 'install';
+  $('#app').innerHTML = '<div class="splash"><div class="logo">LA BANDA</div><p class="center bold" style="margin-bottom:18px">Prima installa l\'app sul telefono 📲</p><div class="card">' +
+    '<div class="step"><b class="n">1</b><div>Tocca il tasto <b>Condividi</b> di Safari (il quadrato con la freccia ⬆️ in basso).</div></div>' +
+    '<div class="step"><b class="n">2</b><div>Scorri e scegli <b>«Aggiungi alla schermata Home»</b>.</div></div>' +
+    '<div class="step"><b class="n">3</b><div>Tocca <b>Aggiungi</b>, poi apri <b>La Banda</b> dalla Home e crea lì il tuo profilo.</div></div>' +
+    '<p class="small muted">Su iPhone Safari e l\'app installata non condividono i dati: se crei il profilo qui, l\'app non lo vedrà.</p>' +
+    '</div><p class="center" style="margin-top:18px"><a style="color:#fff" href="#" onclick="sessionStorage.setItem(\'skipInstall\',1);location.reload();return false">Continua comunque nel browser</a></p></div>';
+}
+
+/* ---------- modulo profilo (creazione / modifica) ---------- */
+function profileForm(p) {
+  p = p || {};
+  var c = p.color || pick(COLORS);
+  return '<label class="lb">Il tuo nome</label><input class="field" id="pf-name" maxlength="20" placeholder="Come ti chiamano" value="' + esc(p.name || '') + '">' +
+    '<label class="lb">Il tuo colore</label><div class="colors" id="pf-colors">' + COLORS.map(function (k) { return '<span data-c="' + k + '" class="' + (k === c ? 'on' : '') + '" style="background:' + k + '"></span>'; }).join('') + '</div>' +
+    '<label class="lb">Foto profilo</label><div class="row"><div id="pf-av" class="av lg" style="background-color:' + c + (p.photo ? ';background-image:url(' + p.photo + ')' : '') + '"></div><div class="btn sm" id="pf-photo">📷 Scegli foto</div>' + (p.photo ? '<div class="btn sm" id="pf-nophoto">Togli</div>' : '') + '</div>' +
+    '<label class="lb">La tua frase</label><input class="field" id="pf-phrase" maxlength="80" placeholder="Il tuo motto" value="' + esc(p.phrase || '') + '">' +
+    '<label class="lb">Compleanno</label><input class="field" id="pf-bday" type="date" value="' + esc(p.bday || '') + '">';
+}
+function mountProfileForm(root, p) {
+  var st = { color: (p && p.color) || $('#pf-colors .on', root).getAttribute('data-c'), photo: (p && p.photo) || '' };
+  $$('#pf-colors span', root).forEach(function (s) { s.onclick = function () { $$('#pf-colors span', root).forEach(function (x) { x.classList.remove('on'); }); s.classList.add('on'); st.color = s.getAttribute('data-c'); $('#pf-av', root).style.backgroundColor = st.color; }; });
+  $('#pf-photo', root).onclick = function () { pickFile(function (f) { compress(f, 256, 0.8, true).then(function (d) { st.photo = d; $('#pf-av', root).style.backgroundImage = 'url(' + d + ')'; }).catch(err); }); };
+  var np = $('#pf-nophoto', root); if (np) np.onclick = function () { st.photo = ''; $('#pf-av', root).style.backgroundImage = 'none'; };
+  return function read() {
+    var name = $('#pf-name', root).value.trim();
+    if (name.length < 2) { toast('Scrivi un nome (almeno 2 lettere)'); return null; }
+    return { name: name, color: st.color, photo: st.photo, phrase: $('#pf-phrase', root).value.trim(), bday: $('#pf-bday', root).value || '' };
+  };
+}
+
+function renderCreateAdmin() {
+  if (!setScreen('create', '<div class="splash" style="justify-content:flex-start"><div class="logo">LA BANDA</div>' +
+    '<div class="card"><h2>Sei il primo! 👑</h2><p>Diventi l\'<b>admin</b> della banda. Scegli un codice segreto: ti servirà per riprenderti il ruolo da un altro telefono. Non dimenticarlo!</p>' +
+    '<label class="lb">Codice segreto admin</label><input class="field" id="ad-code" type="password" autocomplete="off" placeholder="almeno 4 caratteri">' +
+    profileForm() + '<div style="height:16px"></div><div class="btn big pink" id="ad-go">Crea la banda</div></div></div>')) return;
+  var read = mountProfileForm($('#app'));
+  $('#ad-go').onclick = function () {
+    var code = $('#ad-code').value.trim(); if (code.length < 4) return toast('Il codice deve avere almeno 4 caratteri');
+    var p = read(); if (!p) return;
+    p.status = 'approved'; p.joined = now();
+    this.setAttribute('disabled', '1');
+    DB.batch([
+      { op: 'set', path: 'meta/owner', data: { uid: S.uid, code: code } },
+      { op: 'set', path: 'meta/public', data: { adminUid: S.uid, created: now() } },
+      { op: 'set', path: 'members/' + S.uid, data: p },
+      { op: 'set', path: 'config/app', data: { name: 'La Banda', announce: 'Benvenuti nella banda! 🎉', botRate: 15, pinned: null } }
+    ]).then(function () { toast('La banda è nata! 🎉'); }).catch(function (e) { err(e); $('#ad-go').removeAttribute('disabled'); });
+  };
+}
+function renderJoin() {
+  if (!setScreen('join', '<div class="splash" style="justify-content:flex-start"><div class="logo">LA BANDA</div>' +
+    (isAndroid() && !isStandalone() ? '<div class="card lime" style="margin-bottom:14px"><b>📲 Consiglio:</b> installa l\'app (Chrome → ⋮ → «Installa app»). Puoi creare il profilo anche qui: lo ritrovi nell\'app.<div class="btn ink sm" style="margin-top:8px" data-act="install">Installa</div></div>' : '') +
+    '<div class="card"><h2>Entra nella banda</h2><p class="small muted">Crea il tuo profilo: l\'admin dovrà approvarti.</p>' + profileForm() +
+    '<div style="height:16px"></div><div class="btn big pink" id="jn-go">Chiedi di entrare</div></div>' +
+    '<p class="center"><a href="#" style="color:#fff" id="jn-admin">Sono l\'admin (ho il codice segreto)</a></p></div>')) return;
+  var read = mountProfileForm($('#app'));
+  $('#jn-go').onclick = function () {
+    var p = read(); if (!p) return; p.status = 'pending'; p.joined = now();
+    DB.set('members/' + S.uid, p).catch(err);
+  };
+  $('#jn-admin').onclick = function (e) { e.preventDefault(); reclaimAdmin(); };
+}
+function reclaimAdmin() {
+  // Il vecchio admin va letto ORA, prima di qualsiasi tentativo (i tentativi cambiano i dati locali).
+  var oldUid = S.pub && S.pub.adminUid;
+  sheet('<h2>Riprenditi il ruolo di admin</h2><label class="lb">Codice segreto</label><input class="field" id="rc-code" type="password"><div style="height:14px"></div><div class="btn big blue" id="rc-go">Conferma</div>', function (s) {
+    var btn = $('#rc-go', s);
+    btn.onclick = function () {
+      var code = $('#rc-code', s).value.trim(); if (!code) return;
+      btn.setAttribute('disabled', '1'); btn.textContent = 'Controllo…';
+      var check = DB.mode === 'demo' ? DB.get('meta/owner').then(function (o) { if (!o || o.code !== code) throw { code: 'permission-denied' }; }) : Promise.resolve();
+      check.then(function () {
+        // 1) prova il codice: il server accetta solo se è giusto
+        return DB.set('meta/owner', { uid: S.uid, code: code });
+      }).then(function () {
+        // 2) codice giusto: ora sei admin
+        return DB.set('meta/public', { adminUid: S.uid }, true);
+      }).then(function () {
+        // 3) recupera il tuo vecchio profilo
+        return (oldUid && oldUid !== S.uid ? DB.get('members/' + oldUid) : Promise.resolve(null)).then(function (old) {
+          if (old) { delete old.id; old.status = 'approved'; return DB.set('members/' + S.uid, old).then(function () { return DB.del('members/' + oldUid); }).then(function () { return true; }); }
+          return false;
+        });
+      }).then(function (copied) {
+        closeSheet(); toast('Sei di nuovo l\'admin 👑');
+        if (!copied) adminNewProfile();
+      }).catch(function (e) {
+        console.warn(e);
+        btn.removeAttribute('disabled'); btn.textContent = 'Conferma';
+        toast(e && e.code === 'permission-denied' ? 'Codice sbagliato ❌' : 'Errore, riprova');
+      });
+    };
+  });
+}
+function adminNewProfile() {
+  sheet('<h2>Crea il tuo profilo</h2>' + profileForm() + '<div style="height:16px"></div><div class="btn big pink" id="anp-go">Salva</div>', function (s) {
+    var read = mountProfileForm(s);
+    $('#anp-go', s).onclick = function () { var p = read(); if (!p) return; p.status = 'approved'; p.joined = now(); DB.set('members/' + S.uid, p).then(closeSheet).catch(err); };
+  });
+}
+function renderWaiting() {
+  var m = S.me;
+  setScreen('wait', '<div class="splash"><div class="logo">LA BANDA</div><div class="card center stack">' +
+    '<div>' + blobSVG(m.color, S.uid, 110) + '</div><h2>Ciao ' + esc(m.name) + '!</h2><p>Sei <b>in attesa</b>: l\'admin deve approvarti. Appena lo fa, entri in automatico. 🍿</p>' +
+    '<p class="small muted">Scrivi all\'admin di aprire l\'app: ti troverà nel pannello admin.</p>' +
+    '<div class="btn sm" id="wt-del">Annulla richiesta</div></div></div>');
+  var b = $('#wt-del'); if (b) b.onclick = function () { DB.del('members/' + S.uid).then(function () { location.reload(); }); };
+}
+function renderBlocked() { setScreen('blocked', '<div class="splash"><div class="logo">STOP ✋</div><div class="card center"><h2>Sei stato bloccato</h2><p>L\'admin ti ha bloccato dalla banda.</p></div></div>'); }
+
+/* =====================================================================
+   APP PRINCIPALE
+   ===================================================================== */
+var UNSUB = [], TIMERS = [];
+function stopApp() { UNSUB.forEach(function (u) { try { u(); } catch (e) {} }); UNSUB = []; TIMERS.forEach(clearInterval); TIMERS = []; S.started = false; }
+function startApp() {
+  S.started = true; S.screen = 'app';
+  $('#app').innerHTML =
+    '<div class="view" id="v-home"></div>' +
+    '<div class="view" id="v-chat"></div>' +
+    '<div class="view" id="v-games"></div>' +
+    '<div class="view" id="v-party"></div>' +
+    '<div class="view" id="v-more"></div>' +
+    '<nav id="nav">' +
+    [['home','🏠','Home'],['chat','💬','Chat'],['games','🕹️','Giochi'],['party','🎉','Party'],['more','✨','Altro']].map(function (n) {
+      return '<button data-act="tab" data-v="' + n[0] + '" id="nb-' + n[0] + '"><span class="ic">' + n[1] + '</span>' + n[2] + '</button>';
+    }).join('') + '</nav>';
+  buildChat();
+  var on = function (p, key, q, after) { UNSUB.push(DB.on(p, function (d) { S[key] = d || (q === 'doc' ? {} : []); if (after) after(); dirty(); }, q === 'doc' ? null : q)); };
+  UNSUB.push(DB.on('members', function (l) {
+    S.members = {}; l.forEach(function (m) { S.members[m.id] = m; });
+    S.mlist = l.filter(function (m) { return m.status === 'approved'; }).sort(function (a, b) { return (a.joined || 0) - (b.joined || 0); });
+    dirty();
+  }));
+  UNSUB.push(DB.on('presence', function (l) { S.pres = {}; l.forEach(function (p) { S.pres[p.id] = p; }); dirty(); }));
+  UNSUB.push(DB.on('config/app', function (c) { S.cfg = c || {}; document.title = S.cfg.name || 'La Banda'; dirty(); }));
+  UNSUB.push(DB.on('msgs', function (l) { var first = !S.msgsLoaded; S.msgs = l; S.msgsLoaded = true; S.chatDirty = true; dirty(); if (first) setTimeout(scrollChat, 60); }, { order: 't', dir: 'asc', limit: 500, last: true }));
+  on('scores', 'scores'); on('events', 'events'); on('polls', 'polls'); on('pearls', 'pearls'); on('bills', 'bills'); on('cards', 'cards');
+  UNSUB.push(DB.on('weekly', function (l) { S.weekly = l; dirty(); }, { where: ['wk', '==', weekNum()] }));
+  heartbeat(); TIMERS.push(setInterval(heartbeat, 30000));
+  TIMERS.push(setInterval(function () { if (S.view === 'chat') renderTyping(); if (S.view === 'home') tickHome(); }, 1000));
+  TIMERS.push(setInterval(function () { if (S.view === 'home') renderHome(); }, 30000));
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) heartbeat(); });
+  showView(location.hash === '#chat' ? 'chat' : 'home');
+}
+function heartbeat() { if (S.started && !document.hidden) DB.set('presence/' + S.uid, { t: now() }, true).catch(function () {}); }
+
+function showView(v) {
+  S.view = v;
+  $$('.view').forEach(function (el) { el.classList.toggle('on', el.id === 'v-' + v); });
+  $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  while (PAGES.length) closePage();
+  closeSheet();
+  if (v !== 'chat') window.scrollTo(0, 0);
+  S.chatDirty = true; renderView();
+  if (v === 'chat') { setVV(); setTimeout(scrollChat, 30); }
+  updateBadges();
+}
+function renderView() {
+  if (S.view === 'home') renderHome();
+  else if (S.view === 'chat') { if (S.chatDirty) renderChat(); renderChatHead(); }
+  else if (S.view === 'games') renderGames();
+  else if (S.view === 'party') renderParty();
+  else if (S.view === 'more') renderMore();
+}
+function updateBadges() {
+  var last = +localStorage.getItem('banda_read') || 0;
+  if (S.view === 'chat' && S.msgs.length) { last = S.msgs[S.msgs.length - 1].t; localStorage.setItem('banda_read', last); }
+  var unread = S.msgs.some(function (m) { return m.t > last && m.uid !== S.uid; });
+  var b = $('#nb-chat'); if (b) { var d = $('.badge', b); if (unread && !d) b.insertAdjacentHTML('beforeend', '<span class="badge"></span>'); if (!unread && d) d.remove(); }
+  var pend = isAdmin() ? Object.keys(S.members).filter(function (k) { return S.members[k].status === 'pending'; }).length : 0;
+  var hb = $('#nb-home'); if (hb) { var d2 = $('.badge', hb); if (pend && !d2) hb.insertAdjacentHTML('beforeend', '<span class="badge"></span>'); if (!pend && d2) d2.remove(); }
+}
+
+/* ---------- azioni (delegate) ---------- */
+var ACT = {
+  tab: function (el) { showView(el.getAttribute('data-v')); },
+  back: function () { closePage(); },
+  closesheet: function () { closeSheet(); },
+  profile: function (el) { openProfile(el.getAttribute('data-uid')); },
+  admin: function () { openAdmin(); },
+  hideinst: function () { actHideInst(); },
+  install: function () { actInstall(); }
+};
+function onAct(e) {
+  var t = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!t) return;
+  var f = ACT[t.getAttribute('data-act')];
+  if (f) { e.preventDefault(); f(t, e); }
+}
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+function nextThing() {
+  var items = [], t0 = now(), today = todayKey();
+  S.events.forEach(function (ev) {
+    var when = new Date(ev.date + 'T' + (ev.time || '20:00') + ':00').getTime();
+    if (ev.date >= today && when > t0 - 3 * 3600000) items.push({ t: when, title: ev.title, emoji: '📅', sub: fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '') + (ev.place ? ' · ' + ev.place : '') });
+  });
+  S.mlist.forEach(function (m) {
+    if (!m.bday) return; var p = m.bday.split('-'); var y = new Date().getFullYear();
+    var d = new Date(y, +p[1] - 1, +p[2]); if (dayKey(d.getTime()) < today) d = new Date(y + 1, +p[1] - 1, +p[2]);
+    items.push({ t: d.getTime(), title: 'Compleanno di ' + m.name, emoji: '🎂', sub: fmtDate(dayKey(d.getTime())), bday: true });
+  });
+  items.sort(function (a, b) { return a.t - b.t; });
+  return items[0] || null;
+}
+function countdownText(t) {
+  var d = t - now(); if (d <= 0) return 'È ADESSO! 🎉';
+  var g = Math.floor(d / DAY), h = Math.floor(d % DAY / 3600000), m = Math.floor(d % 3600000 / 60000), s = Math.floor(d % 60000 / 1000);
+  return (g ? g + 'g ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+}
+function tickHome() { var el = $('#cd-num'); if (el && S.nextT) el.textContent = countdownText(S.nextT); }
+function pearlOfDay() {
+  if (!S.pearls.length) return null;
+  var l = S.pearls.slice().sort(function (a, b) { return a.t - b.t; });
+  return l[hash(todayKey()) % l.length];
+}
+function renderHome() {
+  var el = $('#v-home'); if (!el) return;
+  var online = S.mlist.filter(function (m) { return isOnline(m.id); }).length;
+  var pend = Object.keys(S.members).filter(function (k) { return S.members[k].status === 'pending'; }).length;
+  var size = Math.max(50, Math.min(86, Math.floor((Math.min(window.innerWidth, 600) - 52) / Math.max(1, S.mlist.length)) - 8));
+  var nx = nextThing(); S.nextT = nx ? nx.t : 0;
+  var gen = generalBoard().slice(0, 3);
+  var wg = GAMES[weeklyGame()], wb = weeklyBoard().slice(0, 3);
+  var perla = pearlOfDay();
+  var html = '<div class="topbar"><div class="logo">' + esc((S.cfg.name || 'La Banda').toUpperCase()) + '</div><div class="row">' +
+    (isAdmin() ? '<div class="btn sm lime" data-act="admin" style="position:relative">⚙️ Admin' + (pend ? ' <span class="pill" style="background:var(--pink)">' + pend + '</span>' : '') + '</div>' : '') +
+    '<div data-act="profile" data-uid="' + S.uid + '">' + avatar(S.uid) + '</div></div></div>';
+  if (showInstallBanner() && (isAndroid() || INSTALL_EVT)) html += installHtml();
+  if (S.cfg.announce) html += '<div class="ann">📣 ' + esc(S.cfg.announce) + '</div>';
+  html += '<div class="stage"><div class="sun"></div><div class="cnt">🟢 ' + online + ' online · ' + S.mlist.length + ' nella banda</div><div class="floor"></div><div class="blobs">' +
+    S.mlist.map(function (m) { return '<div class="blob ' + (isOnline(m.id) ? 'online' : '') + '" data-act="profile" data-uid="' + m.id + '">' + blobSVG(m.color, m.id, size) + '<div class="nm">' + esc(m.name) + '</div></div>'; }).join('') + '</div></div>';
+  if (nx) html += '<div class="card blue" style="margin-bottom:16px" data-act="calendar"><div class="small bold" style="opacity:.85">' + nx.emoji + ' PROSSIMO: ' + esc(nx.title.toUpperCase()) + '</div><div class="big-num" id="cd-num" style="margin:6px 0 4px">' + countdownText(nx.t) + '</div><div class="small">' + esc(nx.sub) + '</div></div>';
+  html += '<div class="card lime" style="margin-bottom:16px"><div class="row between"><div><div class="small bold">🔥 SFIDA DELLA SETTIMANA</div><h2 style="margin-top:2px">' + wg.emoji + ' ' + wg.name + '</h2></div><div class="btn ink sm" data-act="game" data-g="' + wg.id + '">Gioca</div></div>' +
+    (wb.length ? '<div style="margin-top:8px">' + wb.map(function (s, i) { return '<div class="row" style="margin-top:4px"><b>' + ['🥇','🥈','🥉'][i] + '</b>' + avatar(s.uid, 'sm') + '<span class="grow bold">' + esc(nm(s.uid)) + '</span><span class="bold">' + fmtScore(wg, s.best) + '</span></div>'; }).join('') + '</div>' : '<p class="small" style="margin:8px 0 0">Nessuno ha ancora giocato questa settimana. Prenditi il primo posto!</p>') + '</div>';
+  html += '<div class="card"><div class="row between"><h3>🏆 Classifica generale</h3><div class="btn sm" data-act="boards">Tutta</div></div>';
+  if (gen.length) {
+    var ord = [gen[1], gen[0], gen[2]], cls = ['p2', 'p1', 'p3'], num = ['2', '1', '3'];
+    html += '<div class="podium">' + ord.map(function (g, i) { if (!g) return '<div class="pl"></div>'; return '<div class="pl ' + cls[i] + '">' + avatar(g.uid, i === 1 ? '' : 'sm') + '<div class="nm">' + esc(nm(g.uid)) + '</div><div class="bar">' + num[i] + '</div></div>'; }).join('') + '</div>' +
+      '<div class="small muted center" style="margin-top:6px">' + gen.map(function (g) { return esc(nm(g.uid)) + ' ' + g.pts + ' pt'; }).join(' · ') + '</div>';
+  } else html += '<p class="small muted">Ancora nessun record: vai su Giochi!</p>';
+  html += '</div>';
+  if (perla) html += '<div class="section-t"><h3>💎 Perla del giorno</h3></div><div class="pearl"><div class="q">' + esc(perla.text) + '</div><div class="small bold" style="margin-top:8px">— ' + esc(nm(perla.author)) + '</div></div>';
+  el.innerHTML = html;
+}
+ACT.calendar = function () { openCalendar(); };
+ACT.boards = function () { openBoards(); };
+
+/* =====================================================================
+   CHAT
+   ===================================================================== */
+var QUICK = [['🤬 /insulta', '/insulta ', 1], ['💐 /complimento', '/complimento', 0], ['🗯️ /imprecazione', '/imprecazione', 0], ['🎱 /palla', '/palla ', 1], ['🕵️ /chi è', '/chi è ', 1],
+  ['🎯 /obbligo', '/obbligo', 0], ['🙊 /verita', '/verita', 0], ['🎲 /dado', '/dado', 0], ['🪙 /moneta', '/moneta', 0], ['🙏 /scusa', '/scusa', 0]];
+function buildChat() {
+  $('#v-chat').innerHTML = '<div id="chatwrap"><div id="chathead"><div class="row grow" style="min-width:0">' +
+    '<div class="av" style="background:var(--pink)">💬</div><div class="t"><h3 id="ch-title">La Banda</h3><div class="sub" id="ch-sub"></div></div></div><div class="btn sm" data-act="gallery">🖼️</div></div>' +
+    '<div id="pinbar" class="hidden" data-act="gopin">📌<span></span></div>' +
+    '<div id="msgs"></div><div id="typing"></div>' +
+    '<div id="replybar" class="hidden"><div></div><span class="btn sm" data-act="noreply">✕</span></div>' +
+    '<div id="mentions" class="hidden"></div>' +
+    '<div id="quick">' + QUICK.map(function (q) { return '<span class="chip" data-act="quick" data-c="' + esc(q[1]) + '" data-arg="' + q[2] + '">' + q[0] + '</span>'; }).join('') + '</div>' +
+    '<div id="composer"><div class="ib" data-act="photo">📷</div><textarea id="inp" rows="1" placeholder="Scrivi alla banda…"></textarea><div class="ib send" data-act="send">➤</div></div></div>';
+  var inp = $('#inp');
+  inp.addEventListener('input', function () {
+    inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px';
+    typingPing(); mentionSuggest();
+  });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !isIOS()) { e.preventDefault(); sendText(); } });
+  inp.addEventListener('focus', function () { setTimeout(scrollChat, 300); });
+}
+var lastTyping = 0;
+function typingPing() { if (now() - lastTyping > 2500) { lastTyping = now(); DB.set('presence/' + S.uid, { t: now(), ty: now() }, true).catch(function () {}); } }
+function scrollChat() { var b = $('#msgs'); if (b) b.scrollTop = b.scrollHeight + 999; }
+function renderChatHead() {
+  var t = $('#ch-title'); if (!t) return;
+  t.textContent = S.cfg.name || 'La Banda';
+  var on = S.mlist.filter(function (m) { return isOnline(m.id) && m.id !== S.uid; }).map(function (m) { return m.name; });
+  $('#ch-sub').textContent = on.length ? '🟢 Online: ' + on.join(', ') : S.mlist.length + ' membri · nessun altro online';
+  var pb = $('#pinbar'), pin = S.cfg.pinned;
+  if (pin && pin.text) { pb.classList.remove('hidden'); $('span', pb).textContent = (pin.uid ? nm(pin.uid) + ': ' : '') + pin.text; } else pb.classList.add('hidden');
+  renderTyping();
+}
+function renderTyping() {
+  var el = $('#typing'); if (!el) return;
+  var l = S.mlist.filter(function (m) { var p = S.pres[m.id]; return m.id !== S.uid && p && p.ty && now() - p.ty < 5000; }).map(function (m) { return m.name; });
+  el.textContent = l.length ? l.join(', ') + (l.length > 1 ? ' stanno' : ' sta') + ' scrivendo…' : '';
+}
+function linkify(h) { return h.replace(/(https?:\/\/[^\s<]+)/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener" data-link="1">' + u + '</a>'; }); }
+function fmtText(text) {
+  var h = linkify(esc(text));
+  var names = S.mlist.map(function (m) { return m.name; }).sort(function (a, b) { return b.length - a.length; });
+  names.forEach(function (n) {
+    var re = new RegExp('@' + esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    h = h.replace(re, function (x) { return '<span class="ment">' + x + '</span>'; });
+  });
+  return h;
+}
+function renderChat() {
+  S.chatDirty = false;
+  var box = $('#msgs'); if (!box) return;
+  var atB = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+  var html = '', lastDay = '', prev = null;
+  if (!S.msgs.length) html = '<div class="center muted" style="margin-top:40px"><div style="font-size:50px">🦗</div><p class="bold">Silenzio totale. Rompi il ghiaccio!</p></div>';
+  S.msgs.forEach(function (m, i) {
+    var dk = dayKey(m.t);
+    if (dk !== lastDay) { html += '<div class="dsep"><span>' + fmtDay(m.t) + '</span></div>'; lastDay = dk; prev = null; }
+    if (m.sys) { html += '<div class="m sys" data-act="msg" data-id="' + m.id + '" id="m-' + m.id + '"><div class="bub">' + fmtText(m.text) + reactsHtml(m) + '</div></div>'; prev = null; return; }
+    var who = m.bot ? 'bot' : m.uid, mine = !m.bot && m.uid === S.uid;
+    var next = S.msgs[i + 1], nextWho = next ? (next.bot ? 'bot' : next.uid) : null;
+    var lastOf = !next || next.sys || nextWho !== who || dayKey(next.t) !== dk;
+    var showName = prev !== who && !mine;
+    html += '<div class="m ' + (mine ? 'me' : '') + (m.bot ? ' bot' : '') + '" id="m-' + m.id + '">' +
+      (mine ? '' : (lastOf ? '<div data-act="profile" data-uid="' + who + '">' + avatar(who) + '</div>' : '<div class="av ghost"></div>')) +
+      '<div class="bub" data-act="msg" data-id="' + m.id + '">' +
+      (showName ? '<div class="who" style="color:' + (m.bot ? 'var(--ink)' : colOf(who)) + '">' + esc(nm(who)) + '</div>' : '') +
+      (m.reply ? '<div class="quote"><b>' + esc(nm(m.reply.uid)) + '</b>' + esc(m.reply.text) + '</div>' : '') +
+      (m.img ? '<img class="ph" data-img="' + m.img + '" data-act="img" ' + (S.imgs[m.img] ? 'src="' + S.imgs[m.img] + '"' : '') + '>' : '') +
+      (m.text ? '<div class="txt">' + fmtText(m.text) + '</div>' : '') +
+      reactsHtml(m) + '<div class="tm">' + fmtTime(m.t) + '</div></div></div>';
+    prev = who;
+  });
+  box.innerHTML = html;
+  hydrateImgs(box);
+  var last = S.msgs[S.msgs.length - 1];
+  if (atB || (last && last.uid === S.uid && now() - last.t < 5000)) scrollChat();
+  $$('img.ph', box).forEach(function (im) { im.addEventListener('load', function () { if (atB) scrollChat(); }); });
+}
+function reactsHtml(m) {
+  if (!m.r) return '';
+  var h = EMO.map(function (e) { var o = m.r[e[0]]; var n = o ? Object.keys(o).length : 0; if (!n) return ''; return '<span class="' + (o[S.uid] ? 'mine' : '') + '">' + e[1] + ' ' + n + '</span>'; }).join('');
+  return h ? '<div class="reacts">' + h + '</div>' : '';
+}
+function msgById(id) { return S.msgs.find(function (m) { return m.id === id; }); }
+function snippet(m) { var t = m.text || (m.img ? '📷 Foto' : ''); return t.length > 90 ? t.slice(0, 90) + '…' : t; }
+
+ACT.msg = function (el, e) {
+  if (e.target.closest('[data-link]')) { window.open(e.target.closest('[data-link]').href, '_blank'); return; }
+  if (e.target.closest('[data-act="img"]')) return ACT.img(e.target.closest('[data-act="img"]'));
+  var m = msgById(el.getAttribute('data-id')); if (!m) return;
+  var mine = m.uid === S.uid && !m.bot, adm = isAdmin();
+  var items = [];
+  if (!m.sys) items.push(['reply', '↩️ Rispondi']);
+  if (m.text) items.push(['copy', '📋 Copia']);
+  if (m.text && !m.sys) items.push(['pearl', '💎 Salva nelle perle']);
+  if (!m.sys && !m.bot) items.push(['roast', '🤖 Fallo insultare dal bot']);
+  if (adm) items.push(['pin', '📌 Fissa in alto']);
+  if (mine || adm) items.push(['delmsg', '🗑️ Elimina']);
+  sheet('<div class="emo-row">' + EMO.map(function (x) { return '<button data-act="react" data-k="' + x[0] + '" data-id="' + m.id + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="card" style="padding:4px 12px"><div class="menu">' + items.map(function (it) { return '<button data-act="m_' + it[0] + '" data-id="' + m.id + '">' + it[1] + '</button>'; }).join('') + '</div></div>');
+};
+ACT.img = function (el) {
+  var id = el.getAttribute('data-img'); var m = S.msgs.find(function (x) { return x.img === id; });
+  loadImg(id).then(function (d) { if (d) viewer(d, m && m.text ? nm(m.uid) + ': ' + m.text : (m ? nm(m.uid) : '')); });
+};
+ACT.react = function (el) {
+  var id = el.getAttribute('data-id'), k = el.getAttribute('data-k'), m = msgById(id); closeSheet(); if (!m) return;
+  var has = m.r && m.r[k] && m.r[k][S.uid]; var up = {}; up['r.' + k + '.' + S.uid] = has ? DB.DEL : true;
+  DB.upd('msgs/' + id, up).catch(err); buzz(15);
+};
+ACT.m_reply = function (el) {
+  var m = msgById(el.getAttribute('data-id')); closeSheet(); if (!m) return;
+  S.replyTo = { id: m.id, uid: m.bot ? 'bot' : m.uid, text: snippet(m) };
+  var rb = $('#replybar'); rb.classList.remove('hidden'); $('div', rb).innerHTML = '↩️ <b>' + esc(nm(S.replyTo.uid)) + '</b>: ' + esc(S.replyTo.text);
+  $('#inp').focus();
+};
+ACT.noreply = function () { S.replyTo = null; $('#replybar').classList.add('hidden'); };
+ACT.m_copy = function (el) { var m = msgById(el.getAttribute('data-id')); closeSheet(); if (m) copyText(m.text); };
+ACT.m_pearl = function (el) {
+  var m = msgById(el.getAttribute('data-id')); closeSheet(); if (!m) return;
+  DB.add('pearls', { text: m.text, author: m.bot ? 'bot' : m.uid, by: S.uid, t: now(), msg: m.id }).then(function () { toast('Salvata tra le perle 💎'); }).catch(err);
+};
+ACT.m_roast = function (el) {
+  var m = msgById(el.getAttribute('data-id')); closeSheet(); if (!m) return;
+  botSay(GEN.insulto(nm(m.uid)), m.uid, { id: m.id, uid: m.uid, text: snippet(m) }, 300);
+};
+ACT.m_pin = function (el) {
+  var m = msgById(el.getAttribute('data-id')); closeSheet(); if (!m) return;
+  DB.set('config/app', { pinned: { id: m.id, uid: m.bot ? 'bot' : m.uid, text: snippet(m) } }, true).then(function () { toast('Fissato in alto 📌'); }).catch(err);
+};
+ACT.m_delmsg = function (el) {
+  var m = msgById(el.getAttribute('data-id')); closeSheet(); if (!m) return;
+  confirmBox('Eliminare il messaggio?', 'Elimina', function () {
+    DB.del('msgs/' + m.id).catch(err);
+    if (m.img) DB.del('imgs/' + m.img).catch(function () {});
+  });
+};
+ACT.gopin = function () {
+  var p = S.cfg.pinned; if (!p) return;
+  var el = p.id && $('#m-' + p.id);
+  if (el) { el.scrollIntoView({ block: 'center' }); el.style.transition = 'transform .3s'; el.style.transform = 'scale(1.05)'; setTimeout(function () { el.style.transform = ''; }, 500); }
+  else sheet('<h3>📌 Messaggio fissato</h3><p class="bold" style="font-size:18px">' + fmtText(p.text) + '</p>' + (p.uid ? '<p class="muted">— ' + esc(nm(p.uid)) + '</p>' : ''));
+};
+ACT.quick = function (el) {
+  var c = el.getAttribute('data-c');
+  if (el.getAttribute('data-arg') === '1') { var i = $('#inp'); i.value = c; i.focus(); mentionSuggest(); }
+  else sendText(c);
+};
+ACT.send = function () { sendText(); };
+function mentionSuggest() {
+  var i = $('#inp'), box = $('#mentions'); var v = i.value;
+  var mt = v.match(/(?:^|\s)@([^\s@]*)$/) || v.match(/^\/insulta\s+([^\s]*)$/) || v.match(/^\/complimento\s+([^\s]*)$/);
+  if (!mt) { box.classList.add('hidden'); return; }
+  var q = mt[1].toLowerCase();
+  var l = S.mlist.filter(function (m) { return m.name.toLowerCase().indexOf(q) === 0; });
+  if (!l.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = l.map(function (m) { return '<span class="chip" data-act="mention" data-n="' + esc(m.name) + '">' + (v.indexOf('/') === 0 ? '' : '@') + esc(m.name) + '</span>'; }).join('');
+}
+ACT.mention = function (el) {
+  var i = $('#inp'), n = el.getAttribute('data-n');
+  if (/^\/(insulta|complimento)\s+[^\s]*$/.test(i.value)) i.value = i.value.replace(/\s+[^\s]*$/, ' ' + n);
+  else i.value = i.value.replace(/@([^\s@]*)$/, '@' + n + ' ');
+  $('#mentions').classList.add('hidden'); i.focus();
+};
+
+function sendText(forced) {
+  var inp = $('#inp'); var text = (forced != null ? forced : inp.value).trim(); if (!text) return;
+  var msg = { uid: S.uid, text: text, t: now() };
+  if (S.replyTo) msg.reply = S.replyTo;
+  if (forced == null) { inp.value = ''; inp.style.height = 'auto'; }
+  ACT.noreply(); $('#mentions').classList.add('hidden');
+  DB.add('msgs', msg).catch(err);
+  buzz(10);
+  if (text.charAt(0) === '/') runCommand(text); else maybeBot();
+}
+function botSay(text, target, reply, delay) {
+  setTimeout(function () {
+    var m = { uid: 'bot', bot: true, by: S.uid, text: text, t: now() };
+    if (target) m.target = target; if (reply) m.reply = reply;
+    DB.add('msgs', m).catch(err);
+  }, delay == null ? rnd(700, 1600) : delay);
+}
+function maybeBot(isPhoto) {
+  var rate = S.cfg.botRate == null ? 15 : S.cfg.botRate;
+  if (isPhoto && rate > 0) rate = Math.max(rate, 30);
+  if (Math.random() * 100 >= rate) return;
+  var tg = randMember(); if (!tg) return;
+  if (isPhoto) botSay(spice(fill(pick(T.fotoCommenti), nm(S.uid))), S.uid);
+  else botSay(GEN.insulto(tg.name), tg.id);
+}
+function runCommand(text) {
+  var m = text.match(/^\/(\S+)\s*(.*)$/); if (!m) return;
+  var c = m[1].toLowerCase().normalize ? m[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : m[1].toLowerCase(), arg = m[2].trim();
+  var me = nm(S.uid), tg;
+  switch (c) {
+    case 'insulta': tg = findMember(arg) || randMember(S.uid); if (tg) botSay(GEN.insulto(tg.name), tg.id); break;
+    case 'complimento': tg = findMember(arg) || randMember(S.uid); if (tg) botSay('💐 ' + GEN.complimento(tg.name), tg.id); break;
+    case 'imprecazione': botSay('🗯️ ' + GEN.imprecazione()); break;
+    case 'palla': botSay('🎱 ' + (arg ? '«' + arg + '» → ' : '') + spice(fill(pick(T.palla), (randMember() || {}).name), 0.5)); break;
+    case 'chi': tg = randMember(); if (tg) botSay('🕵️ ' + (arg ? arg.replace(/^e\s+|^è\s+/i, '') + '? ' : '') + spice(fill(pick(T.chiE), tg.name), 0.5), tg.id); break;
+    case 'obbligo': tg = randMember(); if (tg) botSay('🎯 Obbligo per ' + tg.name + ': ' + pick(T.obblighi.concat(groupCards('dare', false))), tg.id); break;
+    case 'verita': tg = randMember(); if (tg) botSay('🙊 Verità per ' + tg.name + ': ' + pick(T.verita.concat(groupCards('truth', false))), tg.id); break;
+    case 'dado': botSay('🎲 ' + me + ' ha tirato il dado: ' + rnd(1, 6) + '!', null, null, 300); break;
+    case 'moneta': botSay('🪙 ' + me + ' lancia la moneta: ' + (Math.random() < 0.5 ? 'TESTA!' : 'CROCE!'), null, null, 300); break;
+    case 'scusa': botSay('🙏 Scusa ufficiale di ' + me + ': «' + GEN.scusa() + '»'); break;
+    default: botSay('🤖 Comando sconosciuto. Prova: /insulta, /complimento, /imprecazione, /palla, /chi è, /obbligo, /verita, /dado, /moneta, /scusa', null, null, 300);
+  }
+}
+ACT.photo = function () {
+  pickFile(function (f) {
+    toast('Comprimo la foto…');
+    compress(f, 1280, 0.72).then(function (d) {
+      sheet('<h2>Manda una foto</h2><img src="' + d + '" style="width:100%;border-radius:14px;border:3px solid var(--line);margin:10px 0"><input class="field" id="cap" placeholder="Didascalia (facoltativa)" maxlength="300"><div style="height:12px"></div><div class="btn big pink" id="ph-send">Invia 📸</div>', function (s) {
+        $('#ph-send', s).onclick = function () {
+          var cap = $('#cap', s).value.trim(); this.setAttribute('disabled', '1');
+          var id = DB_newId();
+          DB.set('imgs/' + id, { d: d, uid: S.uid, t: now() }).then(function () {
+            S.imgs[id] = d;
+            var msg = { uid: S.uid, text: cap, img: id, t: now() }; if (S.replyTo) msg.reply = S.replyTo;
+            ACT.noreply();
+            return DB.add('msgs', msg);
+          }).then(function () { closeSheet(); maybeBot(true); }).catch(function (e) { err(e); closeSheet(); });
+        };
+      });
+    }).catch(err);
+  });
+};
+function sysMsg(text) { return DB.add('msgs', { uid: S.uid, sys: true, text: text, t: now() }).catch(err); }
+function sendToChat(text) { DB.add('msgs', { uid: S.uid, text: text, t: now() }).then(function () { toast('Mandato in chat 💬'); }).catch(err); }
+
+/* =====================================================================
+   PROFILI E STATISTICHE
+   ===================================================================== */
+var BADGES = [
+  ['chat', '💬', 'Chiacchierone', 'Almeno 50 messaggi'],
+  ['logo', '📜', 'Logorroico', 'I messaggi più lunghi della banda (min. 10)'],
+  ['papa', '📸', 'Paparazzo', 'Almeno 5 foto mandate'],
+  ['camp', '🏆', 'Campione', 'Primo in almeno un gioco'],
+  ['re', '👑', 'Re della banda', 'Primo nella classifica generale'],
+  ['tot', '🕹️', 'Giocatore totale', 'Un record in tutti gli 8 giochi'],
+  ['org', '📅', 'Organizzatore', 'Almeno 3 eventi creati'],
+  ['demo', '🗳️', 'Democratico', 'Almeno 2 sondaggi creati o 5 voti'],
+  ['poeta', '✒️', 'Poeta', 'Almeno 3 frasi finite nelle perle'],
+  ['bers', '🎯', 'Bersaglio', 'Insultato dal bot almeno 10 volte'],
+  ['nott', '🦉', 'Nottambulo', 'Almeno 5 messaggi tra le 2 e le 5'],
+  ['banc', '💰', 'Banchiere', 'Ha pagato almeno 3 spese di gruppo']
+];
+function statsOf(uid) {
+  var s = { msgs: 0, photos: 0, chars: 0, night: 0, roasted: 0, reacts: 0 };
+  S.msgs.forEach(function (m) {
+    if (m.bot && m.target === uid) s.roasted++;
+    if (m.bot || m.sys || m.uid !== uid) return;
+    s.msgs++; if (m.img) s.photos++; s.chars += (m.text || '').length;
+    var h = new Date(m.t).getHours(); if (h >= 2 && h < 5) s.night++;
+    if (m.r) EMO.forEach(function (e) { if (m.r[e[0]]) s.reacts += Object.keys(m.r[e[0]]).length; });
+  });
+  s.avg = s.msgs ? s.chars / s.msgs : 0;
+  s.events = S.events.filter(function (e) { return e.uid === uid; }).length;
+  s.pollsMade = S.polls.filter(function (p) { return p.uid === uid; }).length;
+  s.votes = S.polls.filter(function (p) { return p.votes && p.votes[uid] != null; }).length;
+  s.pearls = S.pearls.filter(function (p) { return p.author === uid; }).length;
+  s.paid = S.bills.filter(function (b) { return !b.pay && b.payer === uid; }).length;
+  var bd = boardsByGame(); s.firsts = 0; s.games = 0;
+  Object.keys(bd).forEach(function (g) { if (bd[g][0] && bd[g][0].uid === uid) s.firsts++; if (bd[g].some(function (x) { return x.uid === uid; })) s.games++; });
+  var gen = generalBoard(); s.genPos = gen.findIndex(function (g) { return g.uid === uid; }) + 1; s.pts = s.genPos ? gen[s.genPos - 1].pts : 0;
+  return s;
+}
+function badgesOf(uid) {
+  var s = statsOf(uid), got = {};
+  got.chat = s.msgs >= 50;
+  var best = null, bestAvg = 0;
+  S.mlist.forEach(function (m) { var c = 0, ch = 0; S.msgs.forEach(function (x) { if (!x.bot && !x.sys && x.uid === m.id && x.text) { c++; ch += x.text.length; } }); if (c >= 10 && ch / c > bestAvg) { bestAvg = ch / c; best = m.id; } });
+  got.logo = best === uid;
+  got.papa = s.photos >= 5; got.camp = s.firsts > 0; got.re = s.genPos === 1; got.tot = s.games >= GAME_IDS.length;
+  got.org = s.events >= 3; got.demo = s.pollsMade >= 2 || s.votes >= 5; got.poeta = s.pearls >= 3;
+  got.bers = s.roasted >= 10; got.nott = s.night >= 5; got.banc = s.paid >= 3;
+  return { s: s, got: got };
+}
+function openProfile(uid) {
+  if (uid === 'bot') { sheet('<div class="center"><div style="font-size:70px">🤖</div><h2>Bot Insolente</h2><p>Insulta a caso con probabilità ' + (S.cfg.botRate == null ? 15 : S.cfg.botRate) + '%. Non prendertela, è fatto così.</p></div>'); return; }
+  var m = mem(uid); if (!m) return;
+  openPage(m.name, function (b) {
+    m = mem(uid) || m;
+    var r = badgesOf(uid), s = r.s, bd = boardsByGame();
+    var recs = GAME_IDS.map(function (g) { var l = bd[g] || [], i = l.findIndex(function (x) { return x.uid === uid; }); return i < 0 ? '' : '<div class="row item"><span style="font-size:22px">' + GAMES[g].emoji + '</span><span class="grow bold">' + GAMES[g].name + '</span><span>' + fmtScore(GAMES[g], l[i].best) + '</span><span class="pill">' + (i + 1) + '°</span></div>'; }).join('');
+    b.innerHTML = '<div class="card center" style="background:' + m.color + ';color:' + (isLight(m.color) ? '#14132b' : '#fff') + '">' +
+      '<div style="display:flex;justify-content:center">' + avatar(uid, 'lg') + '</div><h1 style="margin-top:8px">' + esc(m.name) + '</h1>' +
+      (m.phrase ? '<p class="bold" style="margin:6px 0">«' + esc(m.phrase) + '»</p>' : '') +
+      (m.bday ? '<div class="small bold">🎂 ' + (+m.bday.split('-')[2]) + ' ' + MESI[+m.bday.split('-')[1] - 1] + '</div>' : '') +
+      '<div class="small bold" style="margin-top:4px">' + (isOnline(uid) ? '🟢 Online ora' : '⚪ Offline') + (S.pub.adminUid === uid ? ' · 👑 Admin' : '') + '</div></div>' +
+      '<div class="grid3" style="margin:16px 0">' + [['💬', s.msgs, 'messaggi'], ['📸', s.photos, 'foto'], ['🏆', s.pts, 'punti'], ['😂', s.reacts, 'reazioni'], ['💎', s.pearls, 'perle'], ['🎯', s.roasted, 'insulti presi']].map(function (x) {
+        return '<div class="card center" style="padding:10px 4px"><div style="font-size:20px">' + x[0] + '</div><div class="tt" style="font-size:20px">' + x[1] + '</div><div class="small muted">' + x[2] + '</div></div>'; }).join('') + '</div>' +
+      '<h3>🏅 Badge</h3><div class="badges" style="margin:10px 0 18px">' + BADGES.map(function (x) { return '<div class="badge ' + (r.got[x[0]] ? '' : 'off') + '" data-act="badgeinfo" data-t="' + esc(x[2] + ': ' + x[3]) + '"><span class="e">' + x[1] + '</span>' + x[2] + '</div>'; }).join('') + '</div>' +
+      '<h3>🕹️ Record</h3><div class="card list" style="margin:10px 0 18px;padding:4px 14px">' + (recs || '<p class="muted small">Nessun record ancora.</p>') + '</div>' +
+      '<p class="small muted center">Statistiche sugli ultimi 500 messaggi.</p>' +
+      (uid === S.uid ? '<div class="btn big blue" data-act="editprofile">✏️ Modifica profilo</div>' : '') +
+      (isAdmin() && uid !== S.uid ? '<div class="grid2" style="margin-top:12px"><div class="btn" data-act="adm_remove" data-uid="' + uid + '">Togli</div><div class="btn pink" data-act="adm_block" data-uid="' + uid + '">Blocca</div></div>' : '');
+  }, { refresh: function (b, p) { p.render(b, p); } });
+}
+ACT.badgeinfo = function (el) { toast(el.getAttribute('data-t')); };
+ACT.editprofile = function () {
+  openPage('Il mio profilo', function (b) {
+    b.innerHTML = '<div class="card">' + profileForm(S.me) + '<div style="height:16px"></div><div class="btn big pink" id="ep-save">Salva</div></div>';
+    var read = mountProfileForm(b, S.me);
+    $('#ep-save', b).onclick = function () { var p = read(); if (!p) return; DB.upd('members/' + S.uid, p).then(function () { toast('Profilo salvato ✅'); closePage(); }).catch(err); };
+  });
+};
+
+/* =====================================================================
+   PANNELLO ADMIN
+   ===================================================================== */
+function openAdmin() {
+  if (!isAdmin()) return;
+  openPage('⚙️ Pannello admin', function (b) {
+    var c = S.cfg, rate = c.botRate == null ? 15 : c.botRate;
+    b.innerHTML = '<div id="adm-members"></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>🏷️ Nome dell\'app</h3><input class="field" id="adm-name" maxlength="24" value="' + esc(c.name || 'La Banda') + '"><div class="btn blue" data-act="adm_savename">Salva nome</div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>📣 Annuncio in home</h3><textarea class="field" id="adm-ann" maxlength="200">' + esc(c.announce || '') + '</textarea><div class="grid2"><div class="btn" data-act="adm_clearann">Togli</div><div class="btn blue" data-act="adm_saveann">Pubblica</div></div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>🤖 Bot Insolente</h3><p class="small muted">Quanto spesso risponde con un insulto a ogni messaggio.</p><input type="range" id="adm-rate" min="0" max="100" step="5" value="' + rate + '"><div class="center tt" id="adm-rate-v" style="font-size:24px">' + rate + '%</div><div class="switch" style="margin-top:6px">🔞 Senza censura (bestemmie e parolacce)<input type="checkbox" id="adm-nc"' + (c.bestemmie !== false ? ' checked' : '') + '></div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>📌 Annuncio fissato in chat</h3><p class="small">' + (c.pinned && c.pinned.text ? 'Ora: <b>' + esc(c.pinned.text) + '</b>' : '<span class="muted">Nessuno. Puoi fissare anche un messaggio toccandolo in chat.</span>') + '</p><input class="field" id="adm-pin" maxlength="200" placeholder="Scrivi un annuncio da fissare"><div class="grid2"><div class="btn" data-act="adm_unpin">Togli</div><div class="btn blue" data-act="adm_pin">Fissa</div></div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>🔗 Link dell\'app</h3><p class="small" style="word-break:break-all">' + esc(appLink()) + '</p><div class="grid2"><div class="btn lime" data-act="adm_copylink">Copia link</div><div class="btn" data-act="adm_share">Condividi</div></div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>🔑 Codice admin</h3><p class="small muted">Serve per riprenderti il ruolo da un altro telefono.</p><input class="field" id="adm-code" type="password" placeholder="Nuovo codice (min 4)"><div class="btn" data-act="adm_code">Cambia codice</div></div>' +
+      '<div class="card stack" style="margin-top:16px;border-color:var(--pink)"><h3>💣 Zona pericolosa</h3><div class="btn full" data-act="adm_clearchat">🧹 Svuota la chat</div><div class="btn full" data-act="adm_resetscores">🏆 Azzera classifiche</div><div class="btn full" data-act="adm_resetbills">💸 Azzera i conti</div></div>';
+    $('#adm-rate', b).oninput = function () { $('#adm-rate-v', b).textContent = this.value + '%'; };
+    $('#adm-rate', b).onchange = function () { DB.set('config/app', { botRate: +this.value }, true).then(function () { toast('Bot aggiornato 🤖'); }).catch(err); };
+    $('#adm-nc', b).onchange = function () { DB.set('config/app', { bestemmie: this.checked }, true).then(function () { toast(this.checked ? 'Censura spenta 🔞' : 'Modalità educata 😇'); }.bind(this)).catch(err); };
+    renderAdminMembers();
+  }, { refresh: renderAdminMembers });
+}
+function renderAdminMembers() {
+  var box = $('#adm-members'); if (!box) return;
+  var all = Object.keys(S.members).map(function (k) { return S.members[k]; });
+  var grp = function (st) { return all.filter(function (m) { return m.status === st; }); };
+  var row = function (m, btns) { return '<div class="item">' + avatar(m.id) + '<div class="grow"><div class="bold">' + esc(m.name) + (m.id === S.uid ? ' (tu)' : '') + '</div><div class="small muted">' + esc(m.phrase || '') + '</div></div>' + btns + '</div>'; };
+  var pend = grp('pending'), ok = grp('approved'), bl = grp('blocked');
+  box.innerHTML = '<div class="card" style="' + (pend.length ? 'background:var(--lime);color:var(--ink)' : '') + '"><h3>🙋 In attesa (' + pend.length + ')</h3><div class="list">' +
+    (pend.map(function (m) { return row(m, '<div class="btn sm blue" data-act="adm_ok" data-uid="' + m.id + '">Approva</div><div class="btn sm" data-act="adm_block" data-uid="' + m.id + '">✋</div>'); }).join('') || '<p class="small">Nessuna richiesta.</p>') + '</div></div>' +
+    '<div class="card" style="margin-top:16px"><h3>👥 Membri (' + ok.length + ')</h3><div class="list">' +
+    ok.map(function (m) { return row(m, m.id === S.uid ? '' : '<div class="btn sm" data-act="adm_remove" data-uid="' + m.id + '">Togli</div><div class="btn sm pink" data-act="adm_block" data-uid="' + m.id + '">Blocca</div>'); }).join('') + '</div></div>' +
+    (bl.length ? '<div class="card" style="margin-top:16px"><h3>⛔ Bloccati</h3><div class="list">' + bl.map(function (m) { return row(m, '<div class="btn sm" data-act="adm_ok" data-uid="' + m.id + '">Sblocca</div><div class="btn sm" data-act="adm_remove" data-uid="' + m.id + '">Togli</div>'); }).join('') + '</div></div>' : '');
+}
+ACT.adm_ok = function (el) { var u = el.getAttribute('data-uid'); var m = mem(u); DB.upd('members/' + u, { status: 'approved' }).then(function () { if (m && m.status === 'pending') sysMsg('🎉 ' + m.name + ' è entrato nella banda! Accoglietelo con calore (e insulti).'); toast('Approvato ✅'); }).catch(err); };
+ACT.adm_block = function (el) { var u = el.getAttribute('data-uid'); confirmBox('Bloccare ' + nm(u) + '?', 'Blocca', function () { DB.upd('members/' + u, { status: 'blocked' }).then(function () { toast('Bloccato ⛔'); if (PAGES.length && !$('#adm-members')) closePage(); }).catch(err); }); };
+ACT.adm_remove = function (el) { var u = el.getAttribute('data-uid'); confirmBox('Togliere ' + nm(u) + ' dalla banda? Potrà richiedere di rientrare.', 'Togli', function () { DB.del('members/' + u).then(function () { DB.del('presence/' + u).catch(function () {}); toast('Tolto 👋'); if (PAGES.length && !$('#adm-members')) closePage(); }).catch(err); }); };
+ACT.adm_savename = function () { var v = $('#adm-name').value.trim() || 'La Banda'; DB.set('config/app', { name: v }, true).then(function () { toast('Nome salvato'); }).catch(err); };
+ACT.adm_saveann = function () { DB.set('config/app', { announce: $('#adm-ann').value.trim() }, true).then(function () { toast('Annuncio pubblicato 📣'); }).catch(err); };
+ACT.adm_clearann = function () { $('#adm-ann').value = ''; DB.set('config/app', { announce: '' }, true).then(function () { toast('Annuncio tolto'); }).catch(err); };
+ACT.adm_pin = function () { var v = $('#adm-pin').value.trim(); if (!v) return toast('Scrivi qualcosa'); DB.set('config/app', { pinned: { text: v, uid: S.uid } }, true).then(function () { toast('Fissato 📌'); closePage(); openAdmin(); }).catch(err); };
+ACT.adm_unpin = function () { DB.set('config/app', { pinned: null }, true).then(function () { toast('Tolto'); closePage(); openAdmin(); }).catch(err); };
+ACT.adm_copylink = function () { copyText(appLink()); };
+ACT.adm_share = function () { if (navigator.share) navigator.share({ title: S.cfg.name || 'La Banda', text: 'Entra nella banda! Apri il link, aggiungi l\'app alla schermata Home e crea il profilo.', url: appLink() }).catch(function () {}); else copyText(appLink()); };
+ACT.adm_code = function () {
+  var v = $('#adm-code').value.trim(); if (v.length < 4) return toast('Almeno 4 caratteri');
+  DB.set('meta/owner', { uid: S.uid, code: v }).then(function () { $('#adm-code').value = ''; toast('Codice cambiato 🔑'); }).catch(err);
+};
+function delPaths(paths) {
+  var chunks = []; for (var i = 0; i < paths.length; i += 400) chunks.push(paths.slice(i, i + 400));
+  return chunks.reduce(function (p, ch) { return p.then(function () { return DB.batch(ch.map(function (x) { return { op: 'del', path: x }; })); }); }, Promise.resolve());
+}
+function wipe(col) {
+  return DB.get(col).then(function (l) {
+    if (col === 'msgs') { var imgs = l.filter(function (m) { return m.img; }).map(function (m) { return 'imgs/' + m.img; }); return delPaths(imgs).then(function () { return delPaths(l.map(function (d) { return col + '/' + d.id; })); }); }
+    var chunks = []; for (var i = 0; i < l.length; i += 400) chunks.push(l.slice(i, i + 400));
+    return chunks.reduce(function (p, ch) { return p.then(function () { return DB.batch(ch.map(function (d) { return { op: 'del', path: col + '/' + d.id }; })); }); }, Promise.resolve()).then(function () { return l.length; });
+  });
+}
+ACT.adm_clearchat = function () { confirmBox('Svuotare TUTTA la chat e le foto? Non si torna indietro.', 'Svuota', function () { toast('Svuoto…'); wipe('msgs').then(function () { DB.set('config/app', { pinned: null }, true); toast('Chat svuotata 🧹'); }).catch(err); }); };
+ACT.adm_resetscores = function () { confirmBox('Azzerare tutti i record e le classifiche?', 'Azzera', function () { wipe('scores').then(function () { return wipe('weekly'); }).then(function () { toast('Classifiche azzerate 🏆'); sysMsg('🏁 L\'admin ha azzerato le classifiche. Si riparte da zero!'); }).catch(err); }); };
+ACT.adm_resetbills = function () { confirmBox('Azzerare tutti i conti di gruppo?', 'Azzera', function () { wipe('bills').then(function () { toast('Conti azzerati 💸'); }).catch(err); }); };
+
+/* =====================================================================
+   GIOCHI
+   ===================================================================== */
+var GAMES = {
+  riflessi: { id: 'riflessi', name: 'Riflessi', emoji: '⚡', desc: 'Tocca appena diventa verde. Media di 5 round.', lower: true, unit: 'ms' },
+  tap: { id: 'tap', name: 'Tap 10 secondi', emoji: '👆', desc: 'Quanti tocchi in 10 secondi?', unit: 'tap' },
+  memory: { id: 'memory', name: 'Memory', emoji: '🧠', desc: 'Trova le 8 coppie con meno mosse possibili.', lower: true, unit: 'mosse' },
+  snake: { id: 'snake', name: 'Serpente', emoji: '🐍', desc: 'Mangia e cresci. Swipe o frecce.', unit: 'pt' },
+  calc: { id: 'calc', name: 'Calcolo lampo', emoji: '🧮', desc: '30 secondi di conti a raffica.', unit: 'pt' },
+  whack: { id: 'whack', name: 'Acchiappa', emoji: '🔨', desc: 'Colpisci i SÌ, evita i NO. 30 secondi.', unit: 'pt' },
+  simon: { id: 'simon', name: 'Sequenza di colori', emoji: '🌈', desc: 'Ripeti la sequenza che si allunga.', unit: 'liv.' },
+  who: { id: 'who', name: 'Chi l\'ha detto?', emoji: '🕵️', desc: '10 messaggi veri della chat: indovina l\'autore.', unit: '/10' }
+};
+var GAME_IDS = ['riflessi', 'tap', 'memory', 'snake', 'calc', 'whack', 'simon', 'who'];
+var PTS = [10, 7, 5, 3, 2, 1];
+function fmtScore(g, v) { return g.unit === '/10' ? v + '/10' : v + ' ' + g.unit; }
+function better(g, a, b) { return g.lower ? a < b : a > b; }
+function sortBoard(g, l) { return l.slice().sort(function (a, b) { return g.lower ? a.best - b.best : b.best - a.best; }); }
+function boardsByGame() {
+  var by = {};
+  S.scores.forEach(function (s) { var m = S.members[s.uid]; if (!m || m.status !== 'approved' || !GAMES[s.game]) return; (by[s.game] = by[s.game] || []).push(s); });
+  Object.keys(by).forEach(function (g) { by[g] = sortBoard(GAMES[g], by[g]); });
+  return by;
+}
+function generalBoard() {
+  var pts = {}, bd = boardsByGame();
+  Object.keys(bd).forEach(function (g) { bd[g].slice(0, 6).forEach(function (s, i) { pts[s.uid] = (pts[s.uid] || 0) + PTS[i]; }); });
+  return Object.keys(pts).map(function (u) { return { uid: u, pts: pts[u] }; }).sort(function (a, b) { return b.pts - a.pts; });
+}
+function weeklyGame() { return GAME_IDS[((weekNum() % GAME_IDS.length) + GAME_IDS.length) % GAME_IDS.length]; }
+function weeklyBoard() { var g = GAMES[weeklyGame()]; return sortBoard(g, S.weekly.filter(function (s) { return s.game === g.id && S.members[s.uid] && S.members[s.uid].status === 'approved'; })); }
+function myBest(gid) { var s = S.scores.find(function (x) { return x.game === gid && x.uid === S.uid; }); return s ? s.best : null; }
+
+function renderGames() {
+  var el = $('#v-games'), wg = weeklyGame();
+  el.innerHTML = '<div class="topbar"><h1>Giochi 🕹️</h1><div class="btn sm lime" data-act="boards">🏆 Classifiche</div></div>' +
+    '<div class="grid2">' + GAME_IDS.map(function (id, i) {
+      var g = GAMES[id], b = myBest(id);
+      return '<div class="tile ' + ['c1', '', 'c2', '', 'c3', '', 'c1', 'c2'][i] + '" data-act="game" data-g="' + id + '">' + (id === wg ? '<span class="pill rec" style="background:var(--pink)">🔥 SFIDA</span>' : '') +
+        '<div class="e">' + g.emoji + '</div><h3>' + g.name + '</h3><div class="s">' + (b != null ? 'Record: ' + fmtScore(g, b) : g.desc) + '</div></div>';
+    }).join('') + '</div>';
+}
+ACT.game = function (el) { openGame(el.getAttribute('data-g')); };
+
+function onTap(el, fn) {
+  el.addEventListener('touchstart', function (e) { e.preventDefault(); fn(e); }, { passive: false });
+  el.addEventListener('mousedown', fn);
+}
+function openGame(gid) {
+  var g = GAMES[gid], cleanup = null, page = {};
+  openPage(g.emoji + ' ' + g.name, function (b) {
+    page.body = b;
+    b.innerHTML = '<div id="g-info"></div><div class="arena" id="arena"></div><div id="g-board" style="margin-top:16px"></div>';
+    info(); intro();
+  }, { onClose: function () { if (cleanup) cleanup(); }, refresh: function () { info(); board(); } });
+  function info() {
+    var b = myBest(gid), el = $('#g-info', page.body); if (!el) return;
+    el.innerHTML = '<div class="hud"><span>Il tuo record: ' + (b != null ? fmtScore(g, b) : '—') + '</span>' + (gid === weeklyGame() ? '<span style="background:var(--pink)">🔥 Sfida settimana</span>' : '') + '</div>';
+    board();
+  }
+  function board() {
+    var el = $('#g-board', page.body); if (!el) return;
+    var l = (boardsByGame()[gid] || []).slice(0, 10);
+    el.innerHTML = '<div class="card"><h3>Classifica</h3><div class="list">' + (l.map(function (s, i) { return '<div class="item"><b style="width:26px">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1) + '°') + '</b>' + avatar(s.uid, 'sm') + '<span class="grow bold">' + esc(nm(s.uid)) + '</span><b>' + fmtScore(g, s.best) + '</b></div>'; }).join('') || '<p class="small muted">Nessuno ha ancora giocato.</p>') + '</div></div>';
+  }
+  function intro() {
+    var a = $('#arena', page.body);
+    a.innerHTML = '<div style="font-size:70px">' + g.emoji + '</div><h2 style="margin:8px 0">' + g.name + '</h2><p>' + g.desc + '</p><div class="btn big pink" id="g-start" style="max-width:260px">GIOCA</div>';
+    $('#g-start', a).onclick = play;
+  }
+  function play() {
+    var a = $('#arena', page.body); a.innerHTML = '';
+    cleanup = GAME_RUN[gid](a, function (score) { cleanup = null; finish(score); });
+  }
+  function finish(score) {
+    var a = $('#arena', page.body); if (!a) return;
+    if (score == null) { intro(); return; }
+    var res = saveScore(gid, score);
+    a.innerHTML = '<div style="font-size:60px">' + (res.record ? '🎉' : '😅') + '</div><div class="big-num" style="margin:6px 0">' + fmtScore(g, score) + '</div>' +
+      '<p class="bold">' + (res.stole ? '👑 Hai rubato il primo posto!' : res.record ? 'Nuovo record personale!' : 'Il tuo record resta ' + fmtScore(g, res.prev)) + '</p>' +
+      '<div class="grid2" style="width:100%;margin-top:12px"><div class="btn" id="g-again">🔁 Rigioca</div><div class="btn lime" id="g-brag">📣 Vantati in chat</div></div>';
+    $('#g-again', a).onclick = play;
+    $('#g-brag', a).onclick = function () {
+      sendToChat((res.stole ? '👑 ' : '🏆 ') + 'Ho fatto ' + fmtScore(g, score) + ' a ' + g.name + '! ' + pick(['Battetemi se ci riuscite 😎', 'Inchinatevi. 🙇', 'Scarsi tutti. 💅', 'Venite a prendermi. 🏃']));
+      this.setAttribute('disabled', '1');
+    };
+  }
+}
+function saveScore(gid, score) {
+  var g = GAMES[gid], prev = myBest(gid), l = boardsByGame()[gid] || [], lead = l[0];
+  var rec = prev == null || better(g, score, prev), stole = false;
+  if (rec) {
+    DB.set('scores/' + gid + '_' + S.uid, { game: gid, uid: S.uid, best: score, t: now() }).catch(err);
+    if (lead && lead.uid !== S.uid && better(g, score, lead.best)) {
+      stole = true;
+      sysMsg('👑 ' + nm(S.uid) + ' ha rubato il primo posto a ' + nm(lead.uid) + ' in ' + g.name + ' con ' + fmtScore(g, score) + '!');
+    }
+  }
+  if (gid === weeklyGame()) {
+    var w = S.weekly.find(function (x) { return x.uid === S.uid && x.game === gid; });
+    if (!w || better(g, score, w.best)) DB.set('weekly/w' + weekNum() + '_' + S.uid, { wk: weekNum(), game: gid, uid: S.uid, best: score, t: now() }).catch(err);
+  }
+  return { record: rec, prev: prev, stole: stole };
+}
+
+function openBoards() {
+  var tab = 'gen';
+  openPage('🏆 Classifiche', function (b) {
+    b.innerHTML = '<div id="bd-tabs" style="overflow-x:auto;white-space:nowrap;margin-bottom:10px"></div><div id="bd-body"></div>';
+    draw(b);
+  }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var tabs = [['gen', '🏆 Generale'], ['week', '🔥 Settimana']].concat(GAME_IDS.map(function (g) { return [g, GAMES[g].emoji + ' ' + GAMES[g].name]; }));
+    $('#bd-tabs', b).innerHTML = tabs.map(function (t) { return '<span class="chip ' + (t[0] === tab ? 'on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</span>'; }).join('');
+    $$('#bd-tabs .chip', b).forEach(function (c) { c.onclick = function () { tab = c.getAttribute('data-t'); draw(b); }; });
+    var rows, note = '';
+    if (tab === 'gen') { rows = generalBoard().map(function (x) { return [x.uid, x.pts + ' pt']; }); note = 'Per ogni gioco: 1° 10 punti, 2° 7, 3° 5, 4° 3, 5° 2, 6° 1.'; }
+    else if (tab === 'week') { var wg = GAMES[weeklyGame()]; rows = weeklyBoard().map(function (x) { return [x.uid, fmtScore(wg, x.best)]; }); note = 'Gioco della settimana: ' + wg.emoji + ' ' + wg.name + '. Cambia ogni lunedì.'; }
+    else { var g = GAMES[tab]; rows = (boardsByGame()[tab] || []).map(function (x) { return [x.uid, fmtScore(g, x.best)]; }); note = g.lower ? 'Vince il valore più basso.' : 'Vince il valore più alto.'; }
+    $('#bd-body', b).innerHTML = '<p class="small muted">' + note + '</p><div class="card"><div class="list">' + (rows.map(function (r, i) { return '<div class="item"><b style="width:28px">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1) + '°') + '</b>' + avatar(r[0], 'sm') + '<span class="grow bold">' + esc(nm(r[0])) + '</span><b>' + r[1] + '</b></div>'; }).join('') || '<p class="muted small">Ancora vuota.</p>') + '</div></div>' +
+      (tab !== 'gen' && tab !== 'week' ? '<div style="height:14px"></div><div class="btn big pink" data-act="game" data-g="' + tab + '">Gioca</div>' : '');
+  }
+}
+
+/* ---------- motori dei giochi: (arena, done) → funzione di pulizia ---------- */
+var GAME_RUN = {
+  riflessi: function (a, done) {
+    var round = 0, times = [], st = 'idle', t0 = 0, to = null, dead = false;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="r-n">Round 1/5</span><span id="r-l">—</span></div><div id="r-pad" style="flex:1;width:100%;min-height:260px;border-radius:18px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:\'Bowlby One\';font-size:26px;cursor:pointer;padding:10px"></div>';
+    var pad = $('#r-pad', a);
+    function setPad(bg, txt, col) { pad.style.background = bg; pad.style.color = col || '#fff'; pad.textContent = txt; }
+    function ready() { st = 'ready'; setPad('var(--blue)', 'Tocca per il round ' + (round + 1)); }
+    function wait() { st = 'wait'; setPad('var(--pink)', 'Aspetta il verde…'); to = setTimeout(function () { st = 'go'; t0 = performance.now(); setPad('#2bd66b', 'ORA!', '#14132b'); }, rnd(1200, 3800)); }
+    onTap(pad, function () {
+      if (dead) return;
+      if (st === 'ready') wait();
+      else if (st === 'wait') { clearTimeout(to); st = 'x'; setPad('var(--ink)', 'Troppo presto! 🙈'); setTimeout(ready, 900); }
+      else if (st === 'go') {
+        var ms = Math.round(performance.now() - t0); times.push(ms); round++;
+        $('#r-l', a).textContent = 'Ultimo: ' + ms + ' ms';
+        if (round >= 5) { dead = true; var avg = Math.round(times.reduce(function (x, y) { return x + y; }, 0) / 5); setTimeout(function () { done(avg); }, 400); setPad('var(--lime)', 'Media: ' + avg + ' ms', '#14132b'); }
+        else { $('#r-n', a).textContent = 'Round ' + (round + 1) + '/5'; st = 'x'; setPad('var(--lime)', ms + ' ms', '#14132b'); setTimeout(ready, 700); }
+      }
+    });
+    ready();
+    return function () { dead = true; clearTimeout(to); };
+  },
+  tap: function (a, done) {
+    var n = 0, started = false, end = 0, iv = null, dead = false;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="t-time">10,0 s</span><span id="t-n">0 tap</span></div><div id="t-btn" style="width:200px;height:200px;border-radius:50%;background:var(--pink);border:4px solid var(--line);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;font-family:\'Bowlby One\';font-size:30px;color:#fff;cursor:pointer;margin:20px auto">TAP!</div><p class="small muted">Il tempo parte al primo tocco</p>';
+    var btn = $('#t-btn', a);
+    onTap(btn, function () {
+      if (dead) return;
+      if (!started) { started = true; end = performance.now() + 10000; iv = setInterval(function () {
+        var left = end - performance.now();
+        if (left <= 0) { clearInterval(iv); dead = true; btn.textContent = n; setTimeout(function () { done(n); }, 500); left = 0; }
+        $('#t-time', a).textContent = (left / 1000).toFixed(1).replace('.', ',') + ' s';
+      }, 50); }
+      n++; $('#t-n', a).textContent = n + ' tap'; btn.textContent = n;
+      btn.style.transform = 'scale(.93)'; setTimeout(function () { btn.style.transform = ''; }, 60);
+    });
+    return function () { dead = true; clearInterval(iv); };
+  },
+  memory: function (a, done) {
+    var em = shuffle(['🍕', '🍺', '🎸', '🐸', '🚀', '💩', '👻', '🌮', '🦄', '🍩', '🐙', '⚽']).slice(0, 8);
+    var cards = shuffle(em.concat(em)), open = [], moves = 0, found = 0, lock = false, dead = false;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="mm-m">0 mosse</span><span id="mm-f">0/8</span></div><div class="mem">' + cards.map(function (c, i) { return '<div data-i="' + i + '"></div>'; }).join('') + '</div>';
+    $$('.mem div', a).forEach(function (d) {
+      d.onclick = function () {
+        if (lock || dead || d.classList.contains('open') || d.classList.contains('done')) return;
+        var i = +d.getAttribute('data-i'); d.classList.add('open'); d.textContent = cards[i]; open.push(d);
+        if (open.length === 2) {
+          moves++; $('#mm-m', a).textContent = moves + ' mosse';
+          var x = open[0], y = open[1];
+          if (cards[+x.getAttribute('data-i')] === cards[+y.getAttribute('data-i')]) {
+            x.classList.add('done'); y.classList.add('done'); open = []; found++; $('#mm-f', a).textContent = found + '/8'; buzz(20);
+            if (found === 8) { dead = true; setTimeout(function () { done(moves); }, 600); }
+          } else { lock = true; setTimeout(function () { x.classList.remove('open'); y.classList.remove('open'); x.textContent = ''; y.textContent = ''; open = []; lock = false; }, 750); }
+        }
+      };
+    });
+    return function () { dead = true; };
+  },
+  snake: function (a, done) {
+    var N = 15, W = Math.min(300, a.clientWidth - 30), cs = Math.floor(W / N); W = cs * N;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="sn-s">0 pt</span><span>Swipe o frecce</span></div><canvas id="sn" width="' + W * 2 + '" height="' + W * 2 + '" style="width:' + W + 'px;height:' + W + 'px;border:3px solid var(--line);border-radius:12px;background:#e9ffb0"></canvas>' +
+      '<div class="dpad"><span></span><button data-d="0,-1">⬆️</button><span></span><button data-d="-1,0">⬅️</button><button data-d="0,1">⬇️</button><button data-d="1,0">➡️</button></div>';
+    var cv = $('#sn', a), ctx = cv.getContext('2d'); ctx.scale(2, 2);
+    var snake = [[7, 7], [6, 7], [5, 7]], dir = [1, 0], nextDir = [1, 0], food = null, score = 0, iv = null, dead = false, speed = 150;
+    function place() { do { food = [rnd(0, N - 1), rnd(0, N - 1)]; } while (snake.some(function (s) { return s[0] === food[0] && s[1] === food[1]; })); }
+    function setDir(d) { if (d[0] === -dir[0] && d[1] === -dir[1]) return; nextDir = d; }
+    function draw() {
+      ctx.fillStyle = '#e9ffb0'; ctx.fillRect(0, 0, W, W);
+      ctx.fillStyle = '#ff4d9d'; ctx.beginPath(); ctx.arc(food[0] * cs + cs / 2, food[1] * cs + cs / 2, cs / 2 - 1, 0, 7); ctx.fill();
+      snake.forEach(function (s, i) { ctx.fillStyle = i ? '#2b3dff' : '#14132b'; ctx.fillRect(s[0] * cs + 1, s[1] * cs + 1, cs - 2, cs - 2); });
+    }
+    function step() {
+      dir = nextDir; var h = [snake[0][0] + dir[0], snake[0][1] + dir[1]];
+      if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N || snake.some(function (s) { return s[0] === h[0] && s[1] === h[1]; })) {
+        dead = true; clearInterval(iv); buzz(200); ctx.fillStyle = 'rgba(20,19,43,.6)'; ctx.fillRect(0, 0, W, W); setTimeout(function () { done(score); }, 700); return;
+      }
+      snake.unshift(h);
+      if (h[0] === food[0] && h[1] === food[1]) { score++; $('#sn-s', a).textContent = score + ' pt'; place(); if (speed > 70) { speed -= 5; clearInterval(iv); iv = setInterval(step, speed); } }
+      else snake.pop();
+      draw();
+    }
+    var sx = 0, sy = 0;
+    function ts(e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; e.preventDefault(); }
+    function te(e) { var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 15) return; setDir(Math.abs(dx) > Math.abs(dy) ? [dx > 0 ? 1 : -1, 0] : [0, dy > 0 ? 1 : -1]); }
+    a.addEventListener('touchstart', ts, { passive: false }); a.addEventListener('touchend', te);
+    $$('.dpad button', a).forEach(function (b) { onTap(b, function () { setDir(b.getAttribute('data-d').split(',').map(Number)); }); });
+    function key(e) { var m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (m) { e.preventDefault(); setDir(m); } }
+    document.addEventListener('keydown', key);
+    place(); draw(); iv = setInterval(step, speed);
+    return function () { dead = true; clearInterval(iv); document.removeEventListener('keydown', key); };
+  },
+  calc: function (a, done) {
+    var score = 0, end = performance.now() + 30000, iv, dead = false, ans;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="c-t">30 s</span><span id="c-s">0 pt</span></div><div class="big-num" id="c-q" style="font-size:44px;margin:24px 0"></div><div class="choices" id="c-c"></div>';
+    function next() {
+      var op = pick(['+', '-', '×']), x, y;
+      if (op === '+') { x = rnd(2, 60); y = rnd(2, 40); ans = x + y; } else if (op === '-') { x = rnd(10, 80); y = rnd(1, x); ans = x - y; } else { x = rnd(2, 12); y = rnd(2, 10); ans = x * y; }
+      $('#c-q', a).textContent = x + ' ' + op + ' ' + y;
+      var opts = [ans]; while (opts.length < 4) { var w = ans + rnd(-10, 10); if (w >= 0 && opts.indexOf(w) < 0) opts.push(w); }
+      $('#c-c', a).innerHTML = shuffle(opts).map(function (o) { return '<div class="btn big" data-v="' + o + '">' + o + '</div>'; }).join('');
+      $$('#c-c .btn', a).forEach(function (b) { onTap(b, function () {
+        if (dead) return;
+        if (+b.getAttribute('data-v') === ans) { score++; buzz(10); } else { score = Math.max(0, score - 1); b.style.background = 'var(--pink)'; }
+        $('#c-s', a).textContent = score + ' pt'; next();
+      }); });
+    }
+    iv = setInterval(function () { var l = Math.max(0, end - performance.now()); $('#c-t', a).textContent = Math.ceil(l / 1000) + ' s'; if (!l) { clearInterval(iv); dead = true; done(score); } }, 100);
+    next();
+    return function () { dead = true; clearInterval(iv); };
+  },
+  whack: function (a, done) {
+    var score = 0, end = performance.now() + 30000, dead = false, to = null, iv;
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="w-t">30 s</span><span id="w-s">0 pt</span></div><div class="whack">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<div data-i="' + i + '"></div>'; }).join('') + '</div><p class="small muted">SÌ = +1 · NO = −2</p>';
+    var holes = $$('.whack div', a);
+    holes.forEach(function (h) { onTap(h, function () {
+      if (dead || !h.className) return;
+      if (h.className === 'yes') { score++; buzz(10); } else { score -= 2; buzz(80); }
+      h.className = ''; h.textContent = ''; $('#w-s', a).textContent = score + ' pt';
+    }); });
+    function spawn() {
+      if (dead) return;
+      var free = holes.filter(function (h) { return !h.className; });
+      if (free.length) {
+        var h = pick(free), yes = Math.random() < 0.68;
+        h.className = yes ? 'yes' : 'no'; h.textContent = yes ? 'SÌ' : 'NO';
+        setTimeout(function () { if (h.className) { h.className = ''; h.textContent = ''; } }, rnd(650, 1050));
+      }
+      var left = end - performance.now();
+      to = setTimeout(spawn, Math.max(280, 300 + left / 60));
+    }
+    iv = setInterval(function () { var l = Math.max(0, end - performance.now()); $('#w-t', a).textContent = Math.ceil(l / 1000) + ' s'; if (!l) { clearInterval(iv); dead = true; clearTimeout(to); done(Math.max(0, score)); } }, 100);
+    spawn();
+    return function () { dead = true; clearInterval(iv); clearTimeout(to); };
+  },
+  simon: function (a, done) {
+    var cols = ['#2b3dff', '#ff4d9d', '#d4ff3a', '#ff8a00'], seq = [], pos = 0, lock = true, dead = false, tos = [];
+    a.innerHTML = '<div class="hud" style="width:100%"><span id="si-l">Livello 0</span><span id="si-m">Guarda…</span></div><div class="simon">' + cols.map(function (c, i) { return '<div data-i="' + i + '" style="background:' + c + '"></div>'; }).join('') + '</div>';
+    var pads = $$('.simon div', a), ac = null;
+    function beep(i) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = [330, 392, 494, 587][i]; g.gain.value = 0.08; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.18); } catch (e) {} }
+    function flash(i, d) { pads[i].classList.add('lit'); beep(i); tos.push(setTimeout(function () { pads[i].classList.remove('lit'); }, d || 350)); }
+    function nextRound() {
+      seq.push(rnd(0, 3)); pos = 0; lock = true; $('#si-l', a).textContent = 'Livello ' + seq.length; $('#si-m', a).textContent = 'Guarda…';
+      var sp = Math.max(260, 600 - seq.length * 25);
+      seq.forEach(function (c, k) { tos.push(setTimeout(function () { flash(c, sp * 0.6); }, 600 + k * sp)); });
+      tos.push(setTimeout(function () { lock = false; $('#si-m', a).textContent = 'Tocca a te!'; }, 600 + seq.length * sp));
+    }
+    pads.forEach(function (p) { onTap(p, function () {
+      if (lock || dead) return; var i = +p.getAttribute('data-i'); flash(i, 180);
+      if (i !== seq[pos]) { dead = true; buzz(200); $('#si-m', a).textContent = 'Sbagliato!'; tos.push(setTimeout(function () { done(seq.length - 1); }, 700)); return; }
+      pos++; if (pos === seq.length) { lock = true; tos.push(setTimeout(nextRound, 600)); }
+    }); });
+    nextRound();
+    return function () { dead = true; tos.forEach(clearTimeout); };
+  },
+  who: function (a, done) {
+    var pool = shuffle(S.msgs.filter(function (m) { return !m.bot && !m.sys && m.text && m.text.length >= 12 && m.text.charAt(0) !== '/' && S.members[m.uid] && S.members[m.uid].status === 'approved'; }));
+    var seen = {}, qs = []; pool.forEach(function (m) { if (qs.length < 10 && !seen[m.text]) { seen[m.text] = 1; qs.push(m); } });
+    var authors = {}; qs.forEach(function (m) { authors[m.uid] = 1; });
+    if (qs.length < 10 || S.mlist.length < 2) { a.innerHTML = '<div style="font-size:60px">🦗</div><p class="bold">Servono almeno 10 messaggi in chat (di almeno 12 caratteri) e 2 membri. Chiacchierate di più!</p><div class="btn" id="w-back">Ok</div>'; $('#w-back', a).onclick = function () { done(null); }; return function () {}; }
+    var i = 0, score = 0, dead = false;
+    function q() {
+      var m = qs[i];
+      var opts = shuffle([m.uid].concat(shuffle(S.mlist.filter(function (x) { return x.id !== m.uid; }).map(function (x) { return x.id; })).slice(0, 3)));
+      a.innerHTML = '<div class="hud" style="width:100%"><span>Domanda ' + (i + 1) + '/10</span><span>' + score + ' giuste</span></div><div class="pearl" style="width:100%;text-align:left"><div class="q">' + esc(m.text.length > 220 ? m.text.slice(0, 220) + '…' : m.text) + '</div></div><p class="bold">Chi l\'ha detto?</p><div class="choices">' +
+        opts.map(function (u) { return '<div class="btn" data-u="' + u + '">' + esc(nm(u)) + '</div>'; }).join('') + '</div>';
+      $$('.choices .btn', a).forEach(function (b) { b.onclick = function () {
+        if (dead) return; dead = true;
+        var ok = b.getAttribute('data-u') === m.uid; if (ok) score++;
+        b.style.background = ok ? 'var(--lime)' : 'var(--pink)';
+        if (!ok) $$('.choices .btn', a).forEach(function (x) { if (x.getAttribute('data-u') === m.uid) x.style.background = 'var(--lime)'; });
+        setTimeout(function () { dead = false; i++; if (i >= 10) done(score); else q(); }, 900);
+      }; });
+    }
+    q();
+    return function () { dead = true; };
+  }
+};
+
+/* =====================================================================
+   PARTY
+   ===================================================================== */
+function groupCards(type, spicy) { return S.cards.filter(function (c) { return c.type === type && (spicy || !c.spicy); }).map(function (c) { return c.text; }); }
+var PARTY = [
+  ['tod', '🎯', 'Obbligo o verità', 'Con modalità piccante', 'c2'],
+  ['bomb', '💣', 'Bomba', 'Passa il telefono…', 'c1'],
+  ['never', '🙋', 'Non ho mai', 'Chi l\'ha fatto beve (acqua)', ''],
+  ['likely', '🤔', 'Chi è più probabile che…', 'Indicate tutti insieme', 'c3'],
+  ['wheel', '🎡', 'Ruota della sfortuna', 'Con i nomi della banda', ''],
+  ['cat', '🔤', 'Categorie', 'Lettera + categoria, 60 s', 'c2'],
+  ['ball', '🎱', 'Palla magica', 'Fai una domanda', 'c3'],
+  ['tools', '🎲', 'Dado & co.', 'Dado, moneta, chi paga, 1–100', 'c1']
+];
+function renderParty() {
+  $('#v-party').innerHTML = '<div class="topbar"><h1>Party 🎉</h1></div><p class="muted" style="margin-top:-6px">Giochi da fare insieme, passandosi il telefono.</p><div class="grid2">' +
+    PARTY.map(function (p) { return '<div class="tile ' + p[4] + '" data-act="party" data-p="' + p[0] + '"><div class="e">' + p[1] + '</div><h3>' + p[2] + '</h3><div class="s">' + p[3] + '</div></div>'; }).join('') + '</div>';
+}
+ACT.party = function (el) { var id = el.getAttribute('data-p'), p = PARTY.find(function (x) { return x[0] === id; }); PARTY_RUN[id](p[1] + ' ' + p[2]); };
+function bragBtn(text) { return '<div class="btn sm" data-act="tochat" data-t="' + esc(text) + '">💬 Manda in chat</div>'; }
+ACT.tochat = function (el) { sendToChat(el.getAttribute('data-t')); el.setAttribute('disabled', '1'); };
+var audio = null;
+function beep(f, d, v) { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); var o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.value = v || 0.06; o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + (d || 0.08)); } catch (e) {} }
+
+var PARTY_RUN = {
+  tod: function (title) {
+    var spicy = false, players = {}; S.mlist.forEach(function (m) { players[m.id] = true; }); var cur = null;
+    openPage(title, function (b) {
+      b.innerHTML = '<div class="card"><div class="switch">🌶️ Modalità piccante<input type="checkbox" id="td-sp"></div><div class="small bold" style="margin:6px 0">Chi gioca:</div><div id="td-pl"></div></div>' +
+        '<div style="height:14px"></div><div class="btn big blue" id="td-rand">🎲 Giocatore a caso</div><div style="height:14px"></div>' +
+        '<div class="cardbig" id="td-card"><div class="k">TOCCA A…</div><div>Scegli un giocatore o pescane uno a caso</div></div>' +
+        '<div class="grid2" style="margin-top:14px"><div class="btn big lime" id="td-t">Verità</div><div class="btn big pink" id="td-d">Obbligo</div></div>' +
+        '<div class="section-t"><h3>Carte del gruppo (' + S.cards.length + ')</h3><div class="btn sm" id="td-add">➕ Aggiungi</div></div><div id="td-list"></div>';
+      var drawPl = function () { $('#td-pl', b).innerHTML = S.mlist.map(function (m) { return '<span class="chip ' + (players[m.id] ? 'on' : '') + '" data-u="' + m.id + '">' + esc(m.name) + '</span>'; }).join('');
+        $$('#td-pl .chip', b).forEach(function (c) { c.onclick = function () { var u = c.getAttribute('data-u'); players[u] = !players[u]; drawPl(); }; }); };
+      drawPl(); drawList();
+      $('#td-sp', b).onchange = function () { spicy = this.checked; };
+      $('#td-rand', b).onclick = function () {
+        var l = S.mlist.filter(function (m) { return players[m.id]; }); if (!l.length) return toast('Scegli almeno un giocatore');
+        var n = 0, iv = setInterval(function () { cur = pick(l); $('#td-card', b).innerHTML = '<div class="k">TOCCA A…</div><div style="font-size:32px">' + esc(cur.name) + '</div>'; beep(600 + n * 20, 0.03); if (++n > 12) { clearInterval(iv); buzz(40); $('#td-card', b).innerHTML += '<div class="small muted" style="margin-top:8px">Verità o obbligo?</div>'; } }, 70);
+      };
+      var show = function (kind) {
+        var base = kind === 'truth' ? (spicy ? T.veritaP.concat(T.verita) : T.verita) : (spicy ? T.obblighiP.concat(T.obblighi) : T.obblighi);
+        var c = pick(base.concat(groupCards(kind, spicy), groupCards(kind, spicy)));
+        $('#td-card', b).innerHTML = '<div class="k">' + (kind === 'truth' ? '🙊 VERITÀ' : '🎯 OBBLIGO') + (cur ? ' PER ' + esc(cur.name.toUpperCase()) : '') + (spicy ? ' 🌶️' : '') + '</div><div>' + esc(c) + '</div>';
+      };
+      $('#td-t', b).onclick = function () { show('truth'); };
+      $('#td-d', b).onclick = function () { show('dare'); };
+      $('#td-add', b).onclick = addCard;
+      function drawList() {
+        $('#td-list', b).innerHTML = '<div class="card list" style="padding:4px 14px">' + (S.cards.map(function (c) { return '<div class="item"><span>' + (c.type === 'truth' ? '🙊' : '🎯') + (c.spicy ? '🌶️' : '') + '</span><span class="grow">' + esc(c.text) + '<div class="small muted">da ' + esc(nm(c.uid)) + '</div></span>' + (c.uid === S.uid || isAdmin() ? '<div class="btn sm" data-act="delcard" data-id="' + c.id + '">🗑️</div>' : '') + '</div>'; }).join('') || '<p class="small muted">Nessuna carta personalizzata. Aggiungete le vostre!</p>') + '</div>';
+      }
+      b._drawList = drawList;
+    }, { refresh: function (b) { if (b._drawList) b._drawList(); } });
+    function addCard() {
+      sheet('<h2>Nuova carta</h2><div class="grid2" style="margin-top:10px"><div class="btn lime" id="ac-t">🙊 Verità</div><div class="btn" id="ac-d">🎯 Obbligo</div></div><textarea class="field" id="ac-x" style="margin-top:12px" maxlength="200" placeholder="Scrivi la carta"></textarea><div class="switch">🌶️ Piccante<input type="checkbox" id="ac-s"></div><div class="btn big pink" id="ac-go">Aggiungi</div>', function (s) {
+        var type = 'truth';
+        $('#ac-t', s).onclick = function () { type = 'truth'; this.className = 'btn lime'; $('#ac-d', s).className = 'btn'; };
+        $('#ac-d', s).onclick = function () { type = 'dare'; this.className = 'btn lime'; $('#ac-t', s).className = 'btn'; };
+        $('#ac-go', s).onclick = function () { var t = $('#ac-x', s).value.trim(); if (t.length < 4) return toast('Scrivi la carta'); DB.add('cards', { type: type, text: t, spicy: $('#ac-s', s).checked, uid: S.uid, t: now() }).then(function () { closeSheet(); toast('Carta aggiunta 🃏'); }).catch(err); };
+      });
+    }
+  },
+  bomb: function (title) {
+    var to = null, tick = null, alive = false;
+    openPage(title, function (b) {
+      b.innerHTML = '<div class="arena"><div class="bomb" id="bm">💣</div><h2 id="bm-t" style="margin-top:10px">Pronti?</h2><p id="bm-s">Il telefono passa di mano in mano. Quando esplode, chi lo tiene fa la penitenza!</p><div class="btn big pink" id="bm-go" style="max-width:260px">ACCENDI LA MICCIA</div></div>';
+      $('#bm-go', b).onclick = start;
+      $('#bm', b).onclick = function () { if (alive) { $('#bm-s', b).textContent = 'Di\' una cosa di: ' + pick(T.categorie) + ' e passa!'; buzz(15); } };
+      function start() {
+        alive = true; $('#bm-go', b).classList.add('hidden'); $('#bm', b).className = 'bomb tick'; $('#bm', b).textContent = '💣';
+        $('#bm-t', b).textContent = 'PASSA IL TELEFONO!'; $('#bm-s', b).textContent = 'Di\' una cosa di: ' + pick(T.categorie) + ' e passa! (tocca la bomba per cambiare)';
+        var total = rnd(15000, 45000), t0 = Date.now();
+        var loop = function () { if (!alive) return; var left = total - (Date.now() - t0); beep(880, 0.04, 0.05); tick = setTimeout(loop, Math.max(110, left / 40)); };
+        loop();
+        to = setTimeout(function () {
+          alive = false; clearTimeout(tick); beep(90, 0.6, 0.2); buzz(600);
+          var pen = spice(pick(T.penitenze), 0.4);
+          $('#bm', b).className = 'bomb boom'; $('#bm', b).textContent = '💥'; $('#bm-t', b).textContent = 'BOOM!';
+          $('#bm-s', b).innerHTML = 'Chi ha il telefono in mano fa la penitenza:<br><b style="font-size:19px">' + esc(pen) + '</b>';
+          var g = $('#bm-go', b); g.classList.remove('hidden'); g.textContent = 'ANCORA';
+        }, total);
+      }
+    }, { onClose: function () { alive = false; clearTimeout(to); clearTimeout(tick); } });
+  },
+  never: function (title) { cardDeck(title, '🙋 NON HO MAI…', function (sp) { return sp ? T.nonhomaiP.concat(T.nonhomai) : T.nonhomai; }, true, 'Chi l\'ha fatto alza la mano (o beve un sorso d\'acqua)!'); },
+  likely: function (title) {
+    openPage(title, function (b) {
+      var go = function () {
+        b.innerHTML = '<div class="cardbig"><div class="k">CHI È PIÙ PROBABILE CHE…</div><div>' + esc(pick(T.probabile)) + '</div></div><p class="center small muted">Al tre, tutti indicano qualcuno! 👉</p>' +
+          '<div class="grid2"><div class="btn big lime" id="lk-n">Prossima</div><div class="btn big" id="lk-b">🤖 Decide il bot</div></div><div id="lk-r" class="center" style="margin-top:14px"></div>';
+        $('#lk-n', b).onclick = go;
+        $('#lk-b', b).onclick = function () { var m = randMember(); if (m) $('#lk-r', b).innerHTML = '<div class="row" style="justify-content:center">' + avatar(m.id) + '<h2>' + esc(m.name) + '!</h2></div>'; };
+      };
+      go();
+    });
+  },
+  wheel: function (title) {
+    var rot = 0, spinning = false;
+    openPage(title, function (b) {
+      var names = S.mlist.map(function (m) { return m; }); if (names.length < 2) names = names.concat([{ name: 'Nessuno', color: '#ccc' }, { name: 'Il vicino', color: '#ffd400' }]);
+      b.innerHTML = '<div class="wheel-wrap"><div class="ptr"></div><canvas id="wh" width="600" height="600" style="width:100%;border-radius:50%;border:4px solid var(--line);box-shadow:var(--sh);transition:transform 4s cubic-bezier(.17,.67,.2,1)"></canvas></div><div style="height:16px"></div><div class="btn big pink" id="wh-go">GIRA LA RUOTA</div><div id="wh-r" style="margin-top:14px"></div>';
+      var cv = $('#wh', b), ctx = cv.getContext('2d'), n = names.length, seg = Math.PI * 2 / n;
+      names.forEach(function (m, i) {
+        ctx.beginPath(); ctx.moveTo(300, 300); ctx.arc(300, 300, 296, i * seg - Math.PI / 2, (i + 1) * seg - Math.PI / 2); ctx.closePath();
+        ctx.fillStyle = m.color; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#14132b'; ctx.stroke();
+        ctx.save(); ctx.translate(300, 300); ctx.rotate(i * seg + seg / 2 - Math.PI / 2); ctx.textAlign = 'right';
+        ctx.fillStyle = isLight(m.color) ? '#14132b' : '#fff'; ctx.font = '800 ' + (n > 8 ? 26 : 34) + 'px Figtree, sans-serif'; ctx.fillText(m.name.slice(0, 12), 270, 11); ctx.restore();
+      });
+      ctx.beginPath(); ctx.arc(300, 300, 30, 0, 7); ctx.fillStyle = '#14132b'; ctx.fill();
+      $('#wh-go', b).onclick = function () {
+        if (spinning) return; spinning = true; $('#wh-r', b).innerHTML = '';
+        var idx = rnd(0, n - 1), turns = 5 + rnd(0, 3);
+        var target = 360 - (idx * 360 / n + 360 / n / 2) + rnd(-12, 12) * (180 / n) / 18;
+        rot = rot - (rot % 360) + turns * 360 + target; cv.style.transform = 'rotate(' + rot + 'deg)';
+        var tk = 0, iv = setInterval(function () { beep(500 + Math.random() * 300, 0.02, 0.04); if (++tk > 30) clearInterval(iv); }, 120);
+        setTimeout(function () {
+          spinning = false; buzz(100); var w = names[idx], pen = spice(pick(T.penitenze), 0.4);
+          $('#wh-r', b).innerHTML = '<div class="cardbig"><div class="k">LA SFORTUNA HA SCELTO</div><div style="font-size:30px">' + esc(w.name) + '</div><div class="small" style="margin-top:10px;font-weight:600">Penitenza: ' + esc(pen) + '</div><div style="margin-top:12px">' + bragBtn('🎡 La ruota della sfortuna ha scelto ' + w.name + '! Penitenza: ' + pen) + '</div></div>';
+        }, 4100);
+      };
+    });
+  },
+  cat: function (title) {
+    var iv = null;
+    openPage(title, function (b) {
+      var go = function () {
+        clearInterval(iv);
+        var L = pick(T.lettere.split('')), c = pick(T.categorie), end = Date.now() + 60000;
+        b.innerHTML = '<div class="cardbig"><div class="k">LETTERA</div><div style="font-family:\'Bowlby One\';font-size:90px;line-height:1;color:var(--pink)">' + L + '</div><div class="k" style="margin-top:14px">CATEGORIA</div><div>' + esc(c) + '</div></div><div class="big-num center" id="ct-t" style="margin:18px 0">60</div><div class="btn big lime" id="ct-n">Nuovo giro</div>';
+        $('#ct-n', b).onclick = go;
+        iv = setInterval(function () { var l = Math.max(0, Math.ceil((end - Date.now()) / 1000)); var el = $('#ct-t', b); if (!el) return clearInterval(iv); el.textContent = l ? l : 'TEMPO! ⏰'; if (l <= 5 && l) beep(700, 0.05); if (!l) { clearInterval(iv); beep(200, 0.5, 0.15); buzz(400); } }, 250);
+      };
+      b.innerHTML = '<div class="arena"><div style="font-size:70px">🔤</div><p>Esce una lettera e una categoria: avete 60 secondi per dire più parole possibili!</p><div class="btn big pink" id="ct-s" style="max-width:260px">VIA!</div></div>';
+      $('#ct-s', b).onclick = go;
+    }, { onClose: function () { clearInterval(iv); } });
+  },
+  ball: function (title) {
+    openPage(title, function (b) {
+      b.innerHTML = '<input class="field" id="bl-q" placeholder="Fai una domanda sì/no…" maxlength="120"><div class="ball" id="bl"><div id="bl-a">Tocca la palla</div></div><div id="bl-x" class="center"></div>';
+      $('#bl', b).onclick = function () {
+        var q = $('#bl-q', b).value.trim(), ball = $('#bl', b);
+        ball.classList.remove('shake'); void ball.offsetWidth; ball.classList.add('shake'); $('#bl-a', b).textContent = '…'; buzz(60);
+        setTimeout(function () { var a = spice(fill(pick(T.palla), (randMember() || {}).name), 0.5); $('#bl-a', b).textContent = a; $('#bl-x', b).innerHTML = bragBtn('🎱 ' + (q ? '«' + q + '» → ' : '') + a); }, 600);
+      };
+    });
+  },
+  tools: function (title) {
+    openPage(title, function (b) {
+      b.innerHTML = '<div class="grid2"><div class="btn big lime" data-tool="dice">🎲 Dado</div><div class="btn big" data-tool="dice2">🎲🎲 Due dadi</div><div class="btn big pink" data-tool="coin">🪙 Moneta</div><div class="btn big blue" data-tool="pay">💸 Chi paga?</div><div class="btn big" data-tool="num" style="grid-column:span 2">🔢 Numero da 1 a 100</div></div><div id="tl-r" style="margin-top:16px"></div>';
+      $$('[data-tool]', b).forEach(function (x) { x.onclick = function () {
+        var t = x.getAttribute('data-tool'), big, txt, who = nm(S.uid);
+        if (t === 'dice') { var d = rnd(1, 6); big = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d - 1] + ' ' + d; txt = '🎲 ' + who + ' ha tirato il dado: ' + d; }
+        if (t === 'dice2') { var d1 = rnd(1, 6), d2 = rnd(1, 6); big = d1 + ' + ' + d2 + ' = ' + (d1 + d2); txt = '🎲🎲 ' + who + ' ha tirato due dadi: ' + d1 + ' e ' + d2 + ' (' + (d1 + d2) + ')'; }
+        if (t === 'coin') { var c = Math.random() < 0.5 ? 'TESTA' : 'CROCE'; big = c; txt = '🪙 Moneta: ' + c + '!'; }
+        if (t === 'pay') { var m = randMember(); big = m ? m.name : '?'; txt = '💸 Il destino ha deciso: stavolta paga ' + big + '!'; }
+        if (t === 'num') { var n = rnd(1, 100); big = n; txt = '🔢 Numero estratto: ' + n; }
+        var r = $('#tl-r', b); r.innerHTML = '<div class="cardbig"><div style="font-family:\'Bowlby One\';font-size:44px">' + esc(big) + '</div><div style="margin-top:12px">' + bragBtn(txt) + '</div></div>'; buzz(30);
+      }; });
+    });
+  }
+};
+function cardDeck(title, label, deckFn, hasSpicy, hint) {
+  var spicy = false;
+  openPage(title, function (b) {
+    b.innerHTML = (hasSpicy ? '<div class="card"><div class="switch">🌶️ Modalità piccante<input type="checkbox" id="cd-sp"></div></div><div style="height:14px"></div>' : '') +
+      '<div class="cardbig" id="cd-c"><div class="k">' + label + '</div><div>Tocca «Prossima» per iniziare</div></div><p class="center small muted">' + esc(hint) + '</p><div class="btn big lime" id="cd-n">Prossima</div>';
+    if (hasSpicy) $('#cd-sp', b).onchange = function () { spicy = this.checked; };
+    $('#cd-n', b).onclick = function () { $('#cd-c', b).innerHTML = '<div class="k">' + label + (spicy ? ' 🌶️' : '') + '</div><div>' + esc(pick(deckFn(spicy))) + '</div>'; buzz(15); };
+  });
+}
+ACT.delcard = function (el) { DB.del('cards/' + el.getAttribute('data-id')).catch(err); };
+
+/* =====================================================================
+   ALTRO
+   ===================================================================== */
+var MORE = [
+  ['calendar', '📅', 'Calendario', 'Eventi e compleanni', 'c3'],
+  ['polls', '🗳️', 'Sondaggi', 'Voti visibili', ''],
+  ['gens', '🤬', 'Generatori', 'Insulti, imprecazioni…', 'c2'],
+  ['gallery', '🖼️', 'Foto', 'Tutte le foto della chat', ''],
+  ['pearls', '💎', 'Perle', 'Le frasi storiche', 'c1'],
+  ['bills', '💸', 'Conti', 'Chi deve quanto a chi', ''],
+  ['band', '👥', 'La banda', 'Profili, record, badge', 'c3'],
+  ['me', '😎', 'Il mio profilo', 'Modifica i tuoi dati', 'c2']
+];
+function renderMore() {
+  $('#v-more').innerHTML = '<div class="topbar"><h1>Altro ✨</h1>' + (isAdmin() ? '<div class="btn sm lime" data-act="admin">⚙️ Admin</div>' : '') + '</div><div class="grid2">' +
+    MORE.map(function (p) { return '<div class="tile ' + p[4] + '" data-act="' + p[0] + '"><div class="e">' + p[1] + '</div><h3>' + p[2] + '</h3><div class="s">' + p[3] + '</div></div>'; }).join('') + '</div>' +
+    '<p class="center small muted" style="margin-top:22px">' + esc(S.cfg.name || 'La Banda') + (DB.mode === 'demo' ? ' · modalità DEMO (dati solo su questo telefono) <a href="#" onclick="DB.reset();location.href=location.pathname;return false">esci dalla demo</a>' : '') + '</p>';
+}
+ACT.me = function () { openProfile(S.uid); };
+
+/* ---------- calendario ---------- */
+function openCalendar() {
+  var d = new Date(), ym = [d.getFullYear(), d.getMonth()], sel = todayKey();
+  openPage('📅 Calendario', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var y = ym[0], m = ym[1], first = new Date(y, m, 1), start = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+    var evBy = {}; S.events.forEach(function (e) { (evBy[e.date] = evBy[e.date] || []).push(e); });
+    var bdBy = {}; S.mlist.forEach(function (x) { if (x.bday) { var k = x.bday.slice(5); (bdBy[k] = bdBy[k] || []).push(x); } });
+    var cells = '';
+    for (var i = 0; i < start; i++) cells += '<div class="d out"></div>';
+    for (var g = 1; g <= days; g++) {
+      var k = y + '-' + pad(m + 1) + '-' + pad(g);
+      cells += '<div class="d ' + (k === todayKey() ? 'today ' : '') + (k === sel ? 'sel' : '') + '" data-k="' + k + '">' + g + (evBy[k] ? '<i></i>' : '') + (bdBy[k.slice(5)] ? '<i class="b"></i>' : '') + '</div>';
+    }
+    var evs = (evBy[sel] || []).sort(function (a, c) { return (a.time || '') > (c.time || '') ? 1 : -1; }), bds = bdBy[sel.slice(5)] || [];
+    var up = S.events.filter(function (e) { return e.date >= todayKey(); }).sort(function (a, c) { return a.date > c.date ? 1 : -1; }).slice(0, 5);
+    b.innerHTML = '<div class="row between" style="margin-bottom:10px"><div class="btn sm" id="cl-p">‹</div><h2>' + MESI[m].charAt(0).toUpperCase() + MESI[m].slice(1) + ' ' + y + '</h2><div class="btn sm" id="cl-n">›</div></div>' +
+      '<div class="cal">' + ['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(function (x) { return '<div class="h">' + x + '</div>'; }).join('') + cells + '</div>' +
+      '<div class="small muted" style="margin-top:8px"><span style="color:var(--blue)">●</span> evento &nbsp; <span style="color:var(--pink)">●</span> compleanno</div>' +
+      '<div class="section-t"><h3>' + fmtDate(sel) + '</h3><div class="btn sm pink" id="cl-add">➕ Evento</div></div>' +
+      bds.map(function (x) { return '<div class="card pink" style="margin-bottom:10px">🎂 Compleanno di <b>' + esc(x.name) + '</b></div>'; }).join('') +
+      (evs.map(evCard).join('') || (bds.length ? '' : '<p class="small muted">Niente in programma.</p>')) +
+      (up.length ? '<div class="section-t"><h3>Prossimi eventi</h3></div>' + up.map(function (e) { return '<div class="item row" style="padding:6px 0" data-k="' + e.date + '"><span class="pill">' + e.date.slice(8) + '/' + e.date.slice(5, 7) + '</span><b class="grow">' + esc(e.title) + '</b></div>'; }).join('') : '');
+    $('#cl-p', b).onclick = function () { ym = m ? [y, m - 1] : [y - 1, 11]; draw(b); };
+    $('#cl-n', b).onclick = function () { ym = m < 11 ? [y, m + 1] : [y + 1, 0]; draw(b); };
+    $$('[data-k]', b).forEach(function (c) { c.onclick = function () { sel = c.getAttribute('data-k'); var p = sel.split('-'); ym = [+p[0], +p[1] - 1]; draw(b); }; });
+    $('#cl-add', b).onclick = function () { newEvent(sel); };
+  }
+}
+function evCard(e) {
+  var r = e.rsvp || {}, yes = Object.keys(r).filter(function (u) { return r[u] === 'yes'; }), no = Object.keys(r).filter(function (u) { return r[u] === 'no'; }), mine = r[S.uid];
+  return '<div class="card" style="margin-bottom:12px"><div class="row between"><h3>' + esc(e.title) + '</h3>' + (e.uid === S.uid || isAdmin() ? '<div class="btn sm" data-act="delev" data-id="' + e.id + '">🗑️</div>' : '') + '</div>' +
+    '<div class="small bold" style="margin:4px 0">🕒 ' + (e.time || 'orario da decidere') + (e.place ? ' · 📍 ' + esc(e.place) : '') + '</div>' + (e.note ? '<p class="small">' + esc(e.note) + '</p>' : '') +
+    '<div class="small muted">Creato da ' + esc(nm(e.uid)) + '</div>' +
+    '<div class="grid2" style="margin-top:10px"><div class="btn sm ' + (mine === 'yes' ? 'lime' : '') + '" data-act="rsvp" data-v="yes" data-id="' + e.id + '">✅ Ci sono (' + yes.length + ')</div><div class="btn sm ' + (mine === 'no' ? 'pink' : '') + '" data-act="rsvp" data-v="no" data-id="' + e.id + '">❌ Non vengo (' + no.length + ')</div></div>' +
+    (yes.length ? '<div class="small" style="margin-top:8px">✅ ' + yes.map(function (u) { return esc(nm(u)); }).join(', ') + '</div>' : '') +
+    (no.length ? '<div class="small muted">❌ ' + no.map(function (u) { return esc(nm(u)); }).join(', ') + '</div>' : '') + '</div>';
+}
+ACT.rsvp = function (el) { var id = el.getAttribute('data-id'), v = el.getAttribute('data-v'), e = S.events.find(function (x) { return x.id === id; }); var up = {}; up['rsvp.' + S.uid] = e && e.rsvp && e.rsvp[S.uid] === v ? DB.DEL : v; DB.upd('events/' + id, up).catch(err); };
+ACT.delev = function (el) { confirmBox('Eliminare l\'evento?', 'Elimina', function () { DB.del('events/' + el.getAttribute('data-id')).catch(err); }); };
+function newEvent(date) {
+  sheet('<h2>Nuovo evento</h2><label class="lb">Cosa</label><input class="field" id="ne-t" maxlength="60" placeholder="Pizza da Gino"><div class="grid2"><div><label class="lb">Giorno</label><input class="field" type="date" id="ne-d" value="' + date + '"></div><div><label class="lb">Ora</label><input class="field" type="time" id="ne-h" value="20:30"></div></div>' +
+    '<label class="lb">Dove</label><input class="field" id="ne-p" maxlength="60"><label class="lb">Note</label><input class="field" id="ne-n" maxlength="200"><div style="height:14px"></div><div class="btn big pink" id="ne-go">Crea evento</div>', function (s) {
+    $('#ne-go', s).onclick = function () {
+      var t = $('#ne-t', s).value.trim(), d = $('#ne-d', s).value; if (!t || !d) return toast('Scrivi cosa e quando');
+      var ev = { title: t, date: d, time: $('#ne-h', s).value, place: $('#ne-p', s).value.trim(), note: $('#ne-n', s).value.trim(), uid: S.uid, t: now(), rsvp: {} }; ev.rsvp[S.uid] = 'yes';
+      DB.add('events', ev).then(function () { closeSheet(); toast('Evento creato 📅'); sysMsg('📅 ' + nm(S.uid) + ' ha creato un evento: «' + t + '» — ' + fmtDate(d) + (ev.time ? ' alle ' + ev.time : '') + '. Andate in Altro → Calendario per dire se ci siete!'); }).catch(err);
+    };
+  });
+}
+
+/* ---------- sondaggi ---------- */
+ACT.polls = function () {
+  openPage('🗳️ Sondaggi', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var l = S.polls.slice().sort(function (a, c) { return c.t - a.t; });
+    b.innerHTML = '<div class="btn big pink" data-act="newpoll">➕ Nuovo sondaggio</div><div style="height:16px"></div>' + (l.map(function (p) {
+      var v = p.votes || {}, tot = Object.keys(v).length, mine = v[S.uid];
+      return '<div class="card" style="margin-bottom:14px"><div class="row between"><h3>' + esc(p.q) + '</h3>' + (p.uid === S.uid || isAdmin() ? '<div class="btn sm" data-act="delpoll" data-id="' + p.id + '">🗑️</div>' : '') + '</div><div class="small muted">di ' + esc(nm(p.uid)) + ' · ' + tot + ' voti</div>' +
+        p.opts.map(function (o, i) {
+          var who = Object.keys(v).filter(function (u) { return v[u] === i; }), pc = tot ? Math.round(who.length * 100 / tot) : 0;
+          return '<div data-act="vote" data-id="' + p.id + '" data-i="' + i + '" style="margin-top:10px;cursor:pointer"><div class="bold">' + (mine === i ? '✅ ' : '') + esc(o) + '</div><div class="bar-wrap"><div style="width:' + pc + '%"></div><span>' + pc + '% · ' + who.length + '</span></div>' +
+            (who.length ? '<div class="small muted" style="margin-top:2px">' + who.map(function (u) { return esc(nm(u)); }).join(', ') + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+    }).join('') || '<p class="muted center">Nessun sondaggio. Creane uno!</p>');
+  }
+};
+ACT.vote = function (el) { var id = el.getAttribute('data-id'), i = +el.getAttribute('data-i'), p = S.polls.find(function (x) { return x.id === id; }); var up = {}; up['votes.' + S.uid] = p && p.votes && p.votes[S.uid] === i ? DB.DEL : i; DB.upd('polls/' + id, up).catch(err); buzz(15); };
+ACT.delpoll = function (el) { confirmBox('Eliminare il sondaggio?', 'Elimina', function () { DB.del('polls/' + el.getAttribute('data-id')).catch(err); }); };
+ACT.newpoll = function () {
+  sheet('<h2>Nuovo sondaggio</h2><label class="lb">Domanda</label><input class="field" id="np-q" maxlength="120"><label class="lb">Opzioni</label><div id="np-o">' + [1, 2, 3].map(function (i) { return '<input class="field" style="margin-bottom:8px" maxlength="60" placeholder="Opzione ' + i + '">'; }).join('') + '</div><div class="btn sm" id="np-more">➕ Opzione</div><div style="height:14px"></div><div class="btn big pink" id="np-go">Pubblica</div>', function (s) {
+    $('#np-more', s).onclick = function () { var n = $$('#np-o input', s).length; if (n >= 8) return; $('#np-o', s).insertAdjacentHTML('beforeend', '<input class="field" style="margin-bottom:8px" maxlength="60" placeholder="Opzione ' + (n + 1) + '">'); };
+    $('#np-go', s).onclick = function () {
+      var q = $('#np-q', s).value.trim(), o = $$('#np-o input', s).map(function (i) { return i.value.trim(); }).filter(Boolean);
+      if (!q || o.length < 2) return toast('Domanda e almeno 2 opzioni');
+      DB.add('polls', { q: q, opts: o, votes: {}, uid: S.uid, t: now() }).then(function () { closeSheet(); sysMsg('🗳️ ' + nm(S.uid) + ' ha creato un sondaggio: «' + q + '». Votate in Altro → Sondaggi!'); }).catch(err);
+    };
+  });
+};
+
+/* ---------- generatori ---------- */
+ACT.gens = function () {
+  var type = 'insulto', target = (randMember(S.uid) || {}).id, out = '';
+  var types = [['insulto', '🤬 Insulti mirati', 1], ['imprecazione', '🗯️ Imprecazioni creative', 0], ['complimento', '💐 Complimenti avvelenati', 1], ['scusa', '🙏 Scuse assurde', 0], ['soprannome', '🏷️ Soprannomi', 1], ['bar', '🍺 Frasi da bar', 0]];
+  openPage('🤬 Generatori', function (b) {
+    var gen = function () { var t = types.find(function (x) { return x[0] === type; }); out = GEN[type](t[2] ? nm(target) : null); $('#gn-o', b).textContent = out; buzz(15); };
+    var draw = function () {
+      var t = types.find(function (x) { return x[0] === type; });
+      b.innerHTML = '<div style="margin-bottom:6px">' + types.map(function (x) { return '<span class="chip ' + (x[0] === type ? 'on' : '') + '" data-t="' + x[0] + '">' + x[1] + '</span>'; }).join('') + '</div>' +
+        (t[2] ? '<label class="lb">Per chi?</label><div>' + S.mlist.map(function (m) { return '<span class="chip ' + (m.id === target ? 'on' : '') + '" data-u="' + m.id + '">' + esc(m.name) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="cardbig" style="margin:14px 0"><div class="k">' + t[1].toUpperCase() + '</div><div id="gn-o"></div></div>' +
+        '<div class="btn big lime" id="gn-g">🔄 Rigenera</div><div class="grid2" style="margin-top:12px"><div class="btn" id="gn-c">📋 Copia</div><div class="btn pink" id="gn-s">💬 Manda in chat</div></div>';
+      $$('[data-t]', b).forEach(function (c) { c.onclick = function () { type = c.getAttribute('data-t'); draw(); }; });
+      $$('[data-u]', b).forEach(function (c) { c.onclick = function () { target = c.getAttribute('data-u'); draw(); }; });
+      $('#gn-g', b).onclick = gen; $('#gn-c', b).onclick = function () { copyText(out); }; $('#gn-s', b).onclick = function () { sendToChat(out); };
+      gen();
+    };
+    draw();
+  });
+};
+
+/* ---------- foto ---------- */
+ACT.gallery = function () {
+  openPage('🖼️ Foto', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var l = S.msgs.filter(function (m) { return m.img; }).reverse();
+    b.innerHTML = l.length ? '<p class="small muted">' + l.length + ' foto (dagli ultimi 500 messaggi)</p><div class="gal">' + l.map(function (m) { return '<div data-bgimg="' + m.img + '" data-act="img" data-img="' + m.img + '"' + (S.imgs[m.img] ? ' style="background-image:url(' + S.imgs[m.img] + ')"' : '') + '></div>'; }).join('') + '</div>' : '<p class="muted center">Ancora nessuna foto in chat. 📷</p>';
+    hydrateImgs(b);
+  }
+};
+
+/* ---------- perle ---------- */
+ACT.pearls = function () {
+  openPage('💎 Perle', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var l = S.pearls.slice().sort(function (a, c) { return c.t - a.t; }), pd = pearlOfDay();
+    b.innerHTML = '<div class="btn big pink" data-act="newpearl">➕ Aggiungi una perla</div><p class="small muted">Puoi salvare anche un messaggio dalla chat: toccalo → «Salva nelle perle».</p>' +
+      (pd ? '<div class="card lime" style="margin-bottom:16px"><div class="small bold">💎 PERLA DEL GIORNO</div><div class="bold" style="font-size:19px;margin-top:4px">«' + esc(pd.text) + '»</div><div class="small bold">— ' + esc(nm(pd.author)) + '</div></div>' : '') +
+      (l.map(function (p) { return '<div class="pearl"><div class="q">' + esc(p.text) + '</div><div class="row between" style="margin-top:8px"><div class="small bold">— ' + esc(nm(p.author)) + ' <span class="muted">· salvata da ' + esc(nm(p.by)) + '</span></div>' + (p.by === S.uid || isAdmin() ? '<div class="btn sm" data-act="delpearl" data-id="' + p.id + '">🗑️</div>' : '') + '</div></div>'; }).join('') || '<p class="muted center">Il muro è vuoto. Le frasi storiche vanno salvate!</p>');
+  }
+};
+ACT.delpearl = function (el) { confirmBox('Eliminare la perla?', 'Elimina', function () { DB.del('pearls/' + el.getAttribute('data-id')).catch(err); }); };
+ACT.newpearl = function () {
+  sheet('<h2>Nuova perla</h2><label class="lb">La frase</label><textarea class="field" id="pr-t" maxlength="300"></textarea><label class="lb">Chi l\'ha detta?</label><select class="field" id="pr-a">' + S.mlist.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + '</option>'; }).join('') + '</select><div style="height:14px"></div><div class="btn big pink" id="pr-go">Salva</div>', function (s) {
+    $('#pr-go', s).onclick = function () { var t = $('#pr-t', s).value.trim(); if (!t) return; DB.add('pearls', { text: t, author: $('#pr-a', s).value, by: S.uid, t: now() }).then(function () { closeSheet(); toast('Perla salvata 💎'); }).catch(err); };
+  });
+};
+
+/* ---------- conti ---------- */
+function balances() {
+  var bal = {};
+  S.bills.forEach(function (x) {
+    if (x.pay) { bal[x.from] = (bal[x.from] || 0) + x.amount; bal[x.to] = (bal[x.to] || 0) - x.amount; return; }
+    var sp = x.split || []; if (!sp.length) return; var q = x.amount / sp.length;
+    bal[x.payer] = (bal[x.payer] || 0) + x.amount; sp.forEach(function (u) { bal[u] = (bal[u] || 0) - q; });
+  });
+  return bal;
+}
+function settle(bal) {
+  var cred = [], deb = [], out = [];
+  Object.keys(bal).forEach(function (u) { var v = Math.round(bal[u] * 100) / 100; if (v > 0.009) cred.push([u, v]); else if (v < -0.009) deb.push([u, -v]); });
+  cred.sort(function (a, b) { return b[1] - a[1]; }); deb.sort(function (a, b) { return b[1] - a[1]; });
+  var i = 0, j = 0;
+  while (i < deb.length && j < cred.length) {
+    var x = Math.min(deb[i][1], cred[j][1]); out.push({ from: deb[i][0], to: cred[j][0], amount: Math.round(x * 100) / 100 });
+    deb[i][1] -= x; cred[j][1] -= x; if (deb[i][1] < 0.01) i++; if (cred[j][1] < 0.01) j++;
+  }
+  return out;
+}
+ACT.bills = function () {
+  openPage('💸 Conti di gruppo', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    var bal = balances(), st = settle(bal), hist = S.bills.slice().sort(function (a, c) { return c.t - a.t; });
+    var ids = Object.keys(bal).filter(function (u) { return Math.abs(bal[u]) > 0.009; });
+    b.innerHTML = '<div class="btn big pink" data-act="newbill">➕ Nuova spesa</div>' +
+      '<div class="section-t"><h3>🤝 Chi deve a chi</h3></div><div class="card">' + (st.map(function (s) {
+        return '<div class="item row" style="padding:8px 0;border-bottom:2px dashed var(--soft)"><div class="grow"><b>' + esc(nm(s.from)) + '</b> deve <b>' + euro(s.amount) + '</b> a <b>' + esc(nm(s.to)) + '</b></div>' + (s.from === S.uid || s.to === S.uid || isAdmin() ? '<div class="btn sm lime" data-act="paid" data-f="' + s.from + '" data-t="' + s.to + '" data-a="' + s.amount + '">Pagato</div>' : '') + '</div>';
+      }).join('') || '<p class="bold">Tutti in pari! 🎉</p>') + '</div>' +
+      (ids.length ? '<div class="section-t"><h3>📊 Saldi</h3></div><div class="card list">' + ids.map(function (u) { var v = bal[u]; return '<div class="item">' + avatar(u, 'sm') + '<span class="grow bold">' + esc(nm(u)) + '</span><b style="color:' + (v >= 0 ? '#1aa34a' : 'var(--pink)') + '">' + (v >= 0 ? '+' : '') + euro(v) + '</b></div>'; }).join('') + '</div>' : '') +
+      '<div class="section-t"><h3>🧾 Storico</h3></div><div class="card list">' + (hist.map(function (x) {
+        return '<div class="item"><span style="font-size:22px">' + (x.pay ? '✅' : '🧾') + '</span><div class="grow">' + (x.pay ? '<b>' + esc(nm(x.from)) + '</b> ha dato ' + euro(x.amount) + ' a <b>' + esc(nm(x.to)) + '</b>' : '<b>' + esc(x.desc) + '</b> · ' + euro(x.amount) + '<div class="small muted">pagato da ' + esc(nm(x.payer)) + ', diviso tra ' + (x.split || []).map(nm).map(esc).join(', ') + '</div>') + '<div class="small muted">' + fmtDay(x.t) + '</div></div>' + (x.uid === S.uid || isAdmin() ? '<div class="btn sm" data-act="delbill" data-id="' + x.id + '">🗑️</div>' : '') + '</div>';
+      }).join('') || '<p class="small muted">Nessuna spesa.</p>') + '</div>';
+  }
+};
+ACT.paid = function (el) {
+  var f = el.getAttribute('data-f'), t = el.getAttribute('data-t'), a = +el.getAttribute('data-a');
+  confirmBox(nm(f) + ' ha dato ' + euro(a) + ' a ' + nm(t) + '?', 'Sì, pagato', function () { DB.add('bills', { pay: true, from: f, to: t, amount: a, uid: S.uid, t: now() }).then(function () { toast('Registrato ✅'); }).catch(err); });
+};
+ACT.delbill = function (el) { confirmBox('Eliminare questa voce?', 'Elimina', function () { DB.del('bills/' + el.getAttribute('data-id')).catch(err); }); };
+ACT.newbill = function () {
+  var split = {}; S.mlist.forEach(function (m) { split[m.id] = true; });
+  sheet('<h2>Nuova spesa</h2><label class="lb">Per cosa</label><input class="field" id="nb-d" maxlength="60" placeholder="Pizza, benzina…"><label class="lb">Quanto (€)</label><input class="field" id="nb-a" type="text" inputmode="decimal" placeholder="0,00">' +
+    '<label class="lb">Chi ha pagato</label><select class="field" id="nb-p">' + S.mlist.map(function (m) { return '<option value="' + m.id + '"' + (m.id === S.uid ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') + '</select>' +
+    '<label class="lb">Diviso tra</label><div id="nb-s"></div><div style="height:14px"></div><div class="btn big pink" id="nb-go">Aggiungi</div>', function (s) {
+    var draw = function () { $('#nb-s', s).innerHTML = S.mlist.map(function (m) { return '<span class="chip ' + (split[m.id] ? 'on' : '') + '" data-u="' + m.id + '">' + esc(m.name) + '</span>'; }).join(''); $$('#nb-s .chip', s).forEach(function (c) { c.onclick = function () { var u = c.getAttribute('data-u'); split[u] = !split[u]; draw(); }; }); };
+    draw();
+    $('#nb-go', s).onclick = function () {
+      var d = $('#nb-d', s).value.trim(), a = parseFloat($('#nb-a', s).value.replace(',', '.')), sp = Object.keys(split).filter(function (u) { return split[u]; });
+      if (!d || !(a > 0) || !sp.length) return toast('Compila tutto (importo > 0, almeno una persona)');
+      DB.add('bills', { desc: d, amount: Math.round(a * 100) / 100, payer: $('#nb-p', s).value, split: sp, uid: S.uid, t: now() }).then(function () { closeSheet(); toast('Spesa aggiunta 🧾'); }).catch(err);
+    };
+  });
+};
+
+/* ---------- la banda ---------- */
+ACT.band = function () {
+  openPage('👥 La banda', function (b) { draw(b); }, { refresh: function (b) { draw(b); } });
+  function draw(b) {
+    b.innerHTML = '<div class="card list">' + S.mlist.map(function (m) {
+      var r = badgesOf(m.id), n = Object.keys(r.got).filter(function (k) { return r.got[k]; }).length;
+      return '<div class="item" data-act="profile" data-uid="' + m.id + '" style="cursor:pointer">' + avatar(m.id) + '<div class="grow"><div class="bold">' + esc(m.name) + (S.pub.adminUid === m.id ? ' 👑' : '') + '</div><div class="small muted">' + esc(m.phrase || '') + '</div></div><span class="small bold">🏅 ' + n + '/12</span>' + (isOnline(m.id) ? '<span class="dot"></span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+};
+
+boot();
+</script>
+</body>
+</html>

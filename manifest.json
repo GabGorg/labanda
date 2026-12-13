@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "La Banda",
+  "short_name": "La Banda",
+  "description": "L'app segreta della banda: chat, giochi, party e caos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b3dff",
+  "theme_color": "#2b3dff",
+  "lang": "it",
+  "categories": ["social", "games"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
