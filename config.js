@@ -1,14 +1,13 @@
 // ============================================================
 //  CONFIGURAZIONE FIREBASE de "La Banda"
-//  Incolla qui i valori che Firebase ti mostra quando registri
-//  l'app web (Impostazioni progetto → Le tue app → Config).
-//  Sostituisci SOLO il testo tra virgolette.
+//  (valori presi da Impostazioni progetto → Le tue app → Config)
 // ============================================================
 window.FB_CONFIG = {
-  apiKey: "INCOLLA_QUI",
-  authDomain: "INCOLLA_QUI.firebaseapp.com",
-  projectId: "INCOLLA_QUI",
-  storageBucket: "INCOLLA_QUI.appspot.com",
-  messagingSenderId: "INCOLLA_QUI",
-  appId: "INCOLLA_QUI"
+  apiKey: "AIzaSyCHp2BUInEOvHdLBq503yc4lKhdqJzOVqw",
+  authDomain: "la-banda-92ba4.firebaseapp.com",
+  projectId: "la-banda-92ba4",
+  storageBucket: "la-banda-92ba4.firebasestorage.app",
+  messagingSenderId: "724646080164",
+  appId: "1:724646080164:web:0a51354ab327b30dd9c031",
+  measurementId: "G-D103JF5YB9"
 };
