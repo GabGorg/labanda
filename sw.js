@@ -1,8 +1,8 @@
 /* Service worker de "La Banda": avvio veloce e funzionamento offline della "scocca".
    Quando cambi i file sul sito, aumenta VERSIONE di 1 così i telefoni si aggiornano. */
-var VERSIONE = 'banda-v1';
+var VERSIONE = 'banda-v3';
 var SHELL = ['./', './index.html', './fb.js', './config.js', './manifest.json',
-  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png', './apertura.mp3'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSIONE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

@@ -931,6 +931,61 @@ function startApp() {
   TIMERS.push(setInterval(function () { if (S.view === 'home') renderHome(); }, 30000));
   document.addEventListener('visibilitychange', function () { if (!document.hidden) heartbeat(); });
   showView(location.hash === '#chat' ? 'chat' : 'home');
+  preparaApertura();
+}
+/* Apertura: apertura.mp3 + frase a caso al primo tocco (i telefoni bloccano l'audio prima di un tocco).
+   Suona una volta per ogni avvio, al volume impostato sul telefono. */
+var FRASI_APERTURA = [
+  'È arrivato lo scemo della banda!',
+  'Porca paletta, ancora tu? Mannaggia alla miseria!',
+  'Signore e signori, nascondete il cibo: è entrato lui!',
+  'Attenzione! Il livello intellettivo della banda è appena sceso!',
+  'Un applauso! Anzi no, non se lo merita!',
+  'Mannaggia alla pupazza, chi ti ha fatto entrare?',
+  'Eccolo! In ritardo, spettinato e senza un euro!',
+  'Porca miseria ladra, si salvi chi può!'
+];
+var aperturaPronta = false, aperturaFatta = false, aperturaSrc = 'apertura.mp3';
+function preparaApertura() {
+  if (aperturaPronta) return;
+  aperturaPronta = true;
+  // Scarica subito l'audio intero: al tocco parte senza attese e funziona anche offline.
+  fetch('apertura.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) {
+    aperturaSrc = URL.createObjectURL(new Blob([d], { type: 'audio/mpeg' }));
+  }).catch(function () {});
+  document.addEventListener('click', suonaApertura, true);
+}
+function suonaApertura() {
+  if (aperturaFatta || !S.started) return;
+  aperturaFatta = true;
+  document.removeEventListener('click', suonaApertura, true);
+  if (S.cfg && S.cfg.apertura === false) return;
+  var frase = pick(FRASI_APERTURA);
+  suonoApertura();
+  toast('📣 ' + frase);
+  buzz([80, 60, 80, 60, 250]);
+}
+// Se il file manca o non parte, suona la vecchia fanfara.
+function suonoApertura() {
+  try {
+    var p = new Audio(aperturaSrc).play();
+    if (p && p.catch) p.catch(fanfara);
+  } catch (e) { fanfara(); }
+}
+function fanfara() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    var t = audio.currentTime + 0.03;
+    // [nota in Hz, inizio, durata]: l'ultima scivola giù, stonata
+    [[392, 0, 0.12], [392, 0.14, 0.12], [392, 0.28, 0.12], [523, 0.42, 0.3], [494, 0.75, 0.75]].forEach(function (n, i) {
+      var o = audio.createOscillator(), g = audio.createGain(), a = t + n[1], z = a + n[2];
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(n[0], a);
+      if (i === 4) o.frequency.exponentialRampToValueAtTime(140, z);
+      g.gain.setValueAtTime(0.0001, a); g.gain.linearRampToValueAtTime(0.12, a + 0.02); g.gain.linearRampToValueAtTime(0.0001, z);
+      o.connect(g); g.connect(audio.destination); o.start(a); o.stop(z + 0.02);
+    });
+  } catch (e) {}
 }
 function heartbeat() { if (S.started && !document.hidden) DB.set('presence/' + S.uid, { t: now() }, true).catch(function () {}); }
 
@@ -1359,12 +1414,14 @@ function openAdmin() {
       '<div class="card stack" style="margin-top:16px"><h3>🏷️ Nome dell\'app</h3><input class="field" id="adm-name" maxlength="24" value="' + esc(c.name || 'La Banda') + '"><div class="btn blue" data-act="adm_savename">Salva nome</div></div>' +
       '<div class="card stack" style="margin-top:16px"><h3>📣 Annuncio in home</h3><textarea class="field" id="adm-ann" maxlength="200">' + esc(c.announce || '') + '</textarea><div class="grid2"><div class="btn" data-act="adm_clearann">Togli</div><div class="btn blue" data-act="adm_saveann">Pubblica</div></div></div>' +
       '<div class="card stack" style="margin-top:16px"><h3>🤖 Bot Insolente</h3><p class="small muted">Quanto spesso risponde con un insulto a ogni messaggio.</p><input type="range" id="adm-rate" min="0" max="100" step="5" value="' + rate + '"><div class="center tt" id="adm-rate-v" style="font-size:24px">' + rate + '%</div><div class="switch" style="margin-top:6px">🔞 Senza censura (bestemmie e parolacce)<input type="checkbox" id="adm-nc"' + (c.bestemmie !== false ? ' checked' : '') + '></div></div>' +
+      '<div class="card stack" style="margin-top:16px"><h3>📣 Presentatore</h3><p class="small muted">Al primo tocco dopo l\'avvio, suono e frase a caso.</p><div class="switch">Suono d\'apertura<input type="checkbox" id="adm-ap"' + (c.apertura !== false ? ' checked' : '') + '></div></div>' +
       '<div class="card stack" style="margin-top:16px"><h3>📌 Annuncio fissato in chat</h3><p class="small">' + (c.pinned && c.pinned.text ? 'Ora: <b>' + esc(c.pinned.text) + '</b>' : '<span class="muted">Nessuno. Puoi fissare anche un messaggio toccandolo in chat.</span>') + '</p><input class="field" id="adm-pin" maxlength="200" placeholder="Scrivi un annuncio da fissare"><div class="grid2"><div class="btn" data-act="adm_unpin">Togli</div><div class="btn blue" data-act="adm_pin">Fissa</div></div></div>' +
       '<div class="card stack" style="margin-top:16px"><h3>🔗 Link dell\'app</h3><p class="small" style="word-break:break-all">' + esc(appLink()) + '</p><div class="grid2"><div class="btn lime" data-act="adm_copylink">Copia link</div><div class="btn" data-act="adm_share">Condividi</div></div></div>' +
       '<div class="card stack" style="margin-top:16px"><h3>🔑 Codice admin</h3><p class="small muted">Serve per riprenderti il ruolo da un altro telefono.</p><input class="field" id="adm-code" type="password" placeholder="Nuovo codice (min 4)"><div class="btn" data-act="adm_code">Cambia codice</div></div>' +
       '<div class="card stack" style="margin-top:16px;border-color:var(--pink)"><h3>💣 Zona pericolosa</h3><div class="btn full" data-act="adm_clearchat">🧹 Svuota la chat</div><div class="btn full" data-act="adm_resetscores">🏆 Azzera classifiche</div><div class="btn full" data-act="adm_resetbills">💸 Azzera i conti</div></div>';
     $('#adm-rate', b).oninput = function () { $('#adm-rate-v', b).textContent = this.value + '%'; };
     $('#adm-rate', b).onchange = function () { DB.set('config/app', { botRate: +this.value }, true).then(function () { toast('Bot aggiornato 🤖'); }).catch(err); };
+    $('#adm-ap', b).onchange = function () { DB.set('config/app', { apertura: this.checked }, true).then(function () { toast(this.checked ? 'Presentatore acceso 📣' : 'Presentatore zittito 🤐'); }.bind(this)).catch(err); };
     $('#adm-nc', b).onchange = function () { DB.set('config/app', { bestemmie: this.checked }, true).then(function () { toast(this.checked ? 'Censura spenta 🔞' : 'Modalità educata 😇'); }.bind(this)).catch(err); };
     renderAdminMembers();
   }, { refresh: renderAdminMembers });
