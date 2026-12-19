@@ -945,32 +945,45 @@ var FRASI_APERTURA = [
   'Eccolo! In ritardo, spettinato e senza un euro!',
   'Porca miseria ladra, si salvi chi può!'
 ];
-var aperturaPronta = false, aperturaFatta = false, aperturaSrc = 'apertura.mp3';
+var aperturaPronta = false, aperturaFatta = false, aperturaInCorso = false, aperturaRotta = false;
+var aperturaAudio = null, APERTURA_EVENTI = ['touchend', 'click'];
 function preparaApertura() {
   if (aperturaPronta) return;
   aperturaPronta = true;
+  aperturaAudio = new Audio('apertura.mp3');
+  aperturaAudio.preload = 'auto';
   // Scarica subito l'audio intero: al tocco parte senza attese e funziona anche offline.
   fetch('apertura.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) {
-    aperturaSrc = URL.createObjectURL(new Blob([d], { type: 'audio/mpeg' }));
+    if (aperturaFatta || aperturaInCorso) return;
+    aperturaAudio = new Audio(URL.createObjectURL(new Blob([d], { type: 'audio/mpeg' })));
+    aperturaAudio.preload = 'auto';
+    aperturaRotta = false;
   }).catch(function () {});
-  document.addEventListener('click', suonaApertura, true);
+  // Su iPhone toccare una zona vuota non genera "click": serve anche "touchend".
+  APERTURA_EVENTI.forEach(function (n) { document.addEventListener(n, suonaApertura, true); });
 }
 function suonaApertura() {
-  if (aperturaFatta || !S.started) return;
-  aperturaFatta = true;
-  document.removeEventListener('click', suonaApertura, true);
-  if (S.cfg && S.cfg.apertura === false) return;
-  var frase = pick(FRASI_APERTURA);
-  suonoApertura();
-  toast('📣 ' + frase);
-  buzz([80, 60, 80, 60, 250]);
+  if (aperturaFatta || aperturaInCorso || !S.started) return;
+  if (S.cfg && S.cfg.apertura === false) return finitaApertura();
+  // File mancante o rovinato: suona la vecchia fanfara.
+  if (aperturaRotta) { fanfara(); return annunciaApertura(); }
+  aperturaInCorso = true;
+  var p;
+  try { p = aperturaAudio.play(); } catch (e) { aperturaInCorso = false; aperturaRotta = true; return; }
+  Promise.resolve(p).then(annunciaApertura, function (e) {
+    // Bloccato dal telefono (per esempio durante uno scorrimento): si riprova al tocco dopo.
+    aperturaInCorso = false;
+    if (e && e.name === 'NotSupportedError') aperturaRotta = true;
+  });
 }
-// Se il file manca o non parte, suona la vecchia fanfara.
-function suonoApertura() {
-  try {
-    var p = new Audio(aperturaSrc).play();
-    if (p && p.catch) p.catch(fanfara);
-  } catch (e) { fanfara(); }
+function finitaApertura() {
+  aperturaFatta = true; aperturaInCorso = false;
+  APERTURA_EVENTI.forEach(function (n) { document.removeEventListener(n, suonaApertura, true); });
+}
+function annunciaApertura() {
+  finitaApertura();
+  toast('📣 ' + pick(FRASI_APERTURA));
+  buzz([80, 60, 80, 60, 250]);
 }
 function fanfara() {
   try {
