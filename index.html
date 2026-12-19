@@ -934,7 +934,7 @@ function startApp() {
   preparaApertura();
 }
 /* Apertura: apertura.mp3 + frase a caso al primo tocco (i telefoni bloccano l'audio prima di un tocco).
-   Suona una volta per ogni avvio, al volume impostato sul telefono. */
+   Suona a ogni avvio e ogni volta che si torna nell'app, al volume impostato sul telefono. */
 var FRASI_APERTURA = [
   'È arrivato lo scemo della banda!',
   'Porca paletta, ancora tu? Mannaggia alla miseria!',
@@ -946,7 +946,7 @@ var FRASI_APERTURA = [
   'Porca miseria ladra, si salvi chi può!'
 ];
 var aperturaPronta = false, aperturaFatta = false, aperturaInCorso = false, aperturaRotta = false;
-var aperturaAudio = null, APERTURA_EVENTI = ['touchend', 'click'];
+var aperturaAudio = null, APERTURA_EVENTI = ['touchend', 'click'], APERTURA_PAUSA = 3000;
 function preparaApertura() {
   if (aperturaPronta) return;
   aperturaPronta = true;
@@ -954,12 +954,25 @@ function preparaApertura() {
   aperturaAudio.preload = 'auto';
   // Scarica subito l'audio intero: al tocco parte senza attese e funziona anche offline.
   fetch('apertura.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) {
-    if (aperturaFatta || aperturaInCorso) return;
+    if (aperturaInCorso || !aperturaAudio.paused) return;
     aperturaAudio = new Audio(URL.createObjectURL(new Blob([d], { type: 'audio/mpeg' })));
     aperturaAudio.preload = 'auto';
     aperturaRotta = false;
   }).catch(function () {});
-  // Su iPhone toccare una zona vuota non genera "click": serve anche "touchend".
+  ascoltaTocchi();
+  // I telefoni spesso tengono l'app viva in sottofondo: rientrando dopo qualche secondo si suona di nuovo.
+  var uscita = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { uscita = now(); aperturaAudio.pause(); return; }
+    if (!uscita || now() - uscita < APERTURA_PAUSA) return;
+    aperturaFatta = false; aperturaInCorso = false;
+    try { aperturaAudio.currentTime = 0; } catch (e) {}
+    ascoltaTocchi();
+    suonaApertura(); // se il telefono lo blocca, parte al primo tocco
+  });
+}
+// Su iPhone toccare una zona vuota non genera "click": serve anche "touchend".
+function ascoltaTocchi() {
   APERTURA_EVENTI.forEach(function (n) { document.addEventListener(n, suonaApertura, true); });
 }
 function suonaApertura() {
@@ -969,7 +982,7 @@ function suonaApertura() {
   if (aperturaRotta) { fanfara(); return annunciaApertura(); }
   aperturaInCorso = true;
   var p;
-  try { p = aperturaAudio.play(); } catch (e) { aperturaInCorso = false; aperturaRotta = true; return; }
+  try { aperturaAudio.volume = 1; p = aperturaAudio.play(); } catch (e) { aperturaInCorso = false; aperturaRotta = true; return; }
   Promise.resolve(p).then(annunciaApertura, function (e) {
     // Bloccato dal telefono (per esempio durante uno scorrimento): si riprova al tocco dopo.
     aperturaInCorso = false;
